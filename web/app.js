@@ -927,7 +927,7 @@ function renderRarityStatement() {
       `but every way you slice it, Messi is the standout. ${note}`;
   } else {
     el.innerHTML =
-      `<strong>How likely are we to see this again?</strong> The viral post's instinct is right: Messi is a genuine outlier — ` +
+      `<strong>How likely are we to see this again?</strong> Messi is a genuine outlier — ` +
       `the best of an already-elite field. Among elite forwards (n=${pop.n}), the chance that the best player in a given season ` +
       `reaches his level is about <strong>1 in ${fmtN(bestOfN)}</strong> ${info} — a true standout in any era. ` +
       `The exact odds depend on how you measure (${tails}), but every way you slice it, he stands alone. ${note}`;
