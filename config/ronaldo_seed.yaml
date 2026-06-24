@@ -1,0 +1,83 @@
+# Verified FBref seed for Cristiano Ronaldo (Al-Nassr, Saudi Pro League 2024/25)
+# Mirrors config/messi_mls_2025.yaml. Non-Big-5 league → seeded manually (FBref
+# does not expose full advanced tables for the Saudi Pro League, and blocks bots).
+#
+# Season: 2024-2025 Saudi Professional League (FBref comp id 70). This IS the
+# dataset's target 2024/25 season and the most recent COMPLETE Ronaldo league season.
+#
+# METHOD: Raw season totals were summed directly from FBref's per-match logs
+# (30 SPL appearances) because FBref's cached season-totals table was stale by the
+# last 2 matchweeks (showed 28 MP / 2,440 min / 23 G). The hand-summed totals
+# (30 MP / 2,620 min / 25 G / 3 A) match Wikipedia + Sporting News final Golden Boot
+# data and FBref's own current match-log header.
+#
+# ASSIST METHODOLOGY: FBref/Opta count ONLY the final pass before a goal (primary
+# assists) — the same standard used for the rest of this dataset. Other providers
+# (e.g. Transfermarkt) may report a different assist count via secondary assists.
+
+player: Cristiano Ronaldo
+team: Al-Nassr
+league: KSA-SPL
+season: "2024-2025"
+competition: Saudi Professional League
+position: FW
+nation: POR
+flag: "\U0001F1F5\U0001F1F9"  # 🇵🇹 Portugal
+
+# --- Raw season totals (verified, summed from FBref match logs) ---
+goals: 25
+assists: 3
+minutes: 2620
+matches: 30
+starts: 30
+penalties: 8            # penalty goals (PK)
+penalties_attempted: 9  # PKatt (one penalty missed, matchweek 33)
+non_penalty_goals: 17   # 25 - 8
+shots: 149
+shots_on_target: 68
+
+# --- Derived per-90 (90s = 2620 / 90 = 29.111) ---
+g_per90: 0.859
+a_per90: 0.103
+ga_per90: 0.962
+npg_per90: 0.584
+
+# --- Radar metrics per 90 (same set as the rest of the dataset) ---
+# Only Shots/90 is available for the Saudi Pro League on FBref. Key Passes and
+# Take-Ons (dribbles) tables are entirely blank for this competition, and Opta
+# advanced data (xG/npxG/xAG) is not provided for the SPL.
+radar_per90:
+  shots_per90: 5.118           # 149 shots / 29.111 (verified)
+  shots_on_target_per90: 2.336 # 68 SoT / 29.111 (verified; bonus)
+  key_passes_per90: null       # UNVERIFIABLE — FBref Passing table blank for SPL
+  take_ons_succ_per90: null    # UNVERIFIABLE — FBref Possession table blank for SPL
+
+# --- Bonus advanced metrics (NOT available for the SPL on FBref) ---
+expected:
+  xg: null    # UNVERIFIABLE — Opta advanced data not provided for the SPL
+  npxg: null  # UNVERIFIABLE — Opta advanced data not provided for the SPL
+  xag: null   # UNVERIFIABLE — Opta advanced data not provided for the SPL
+
+is_outlier: true
+
+# --- Provenance: per-number source URLs ---
+sources:
+  fbref_player_all_comps: "https://fbref.com/en/players/dea698d9/all_comps/Cristiano-Ronaldo-Stats---All-Competitions"
+  fbref_match_logs_2024_2025: "https://fbref.com/en/players/dea698d9/matchlogs/2024-2025/Cristiano-Ronaldo-Match-Logs"
+  fbref_spl_matchlogs: "https://fbref.com/en/players/dea698d9/matchlogs/2024-2025/c70/summary/Cristiano-Ronaldo-Match-Logs"
+  fbref_saudi_pro_league: "https://fbref.com/en/comps/70/Saudi-Professional-League-Stats"
+  crosscheck_wikipedia: "https://en.wikipedia.org/wiki/2024%E2%80%9325_Saudi_Pro_League"  # top scorer: Ronaldo 25
+  crosscheck_sporting_news: "https://www.sportingnews.com/us/soccer/news/saudi-pro-league-top-scorers-updated-golden-boot-ranking/hoblmtm4rhx6tnmkeae1mriu"  # 25 G, 3 A, 30 MP
+
+source: "FBref Saudi Professional League 2024-2025 (seed — summed from match logs; G+A verified vs Wikipedia/Sporting News Golden Boot)"
+source_note: "30 MP, 2620 min, 25 G + 3 A = 28 G+A -> 0.962 per 90. Won SPL Golden Boot. Shots/90 5.12 verified; KP/90, dribbles/90, xG/npxG/xAG NOT tracked by FBref for the SPL."
+
+# --- Comparability caveat for the analysis team ---
+comparability_note: >
+  Saudi Pro League strength is well below the Big-5 European leagues (and generally
+  rated around or below MLS). These numbers are cross-league and UNADJUSTED, exactly
+  like the Messi MLS seed, so any G+A/90 or radar comparison vs the Big-5 sample is
+  indicative, not like-for-like. Additionally, Ronaldo's radar profile is incomplete:
+  only Shots/90 is available for the SPL, while Key Passes/90 and Dribbles/90 are
+  null because FBref does not publish those tables for this competition — a full
+  4-axis radar cannot be drawn for him without an alternative data source.

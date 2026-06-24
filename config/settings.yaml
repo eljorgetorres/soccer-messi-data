@@ -1,0 +1,39 @@
+# Pipeline configuration — all paths relative to project root
+soccerdata_dir: soccerdata_cache
+# Lowered from 900 -> 200 for the 2024/25 dataset so curated elite attackers with
+# injury/transfer-shortened seasons (Endrick, Ansu Fati, Richarlison, Can Uzun,
+# Donyell Malen) are still represented in the 51-player European sample.
+min_minutes: 200
+european_season_key: "2425"  # FBref cache file suffix (2024/25 Big 5 combined)
+european_league_label: "Big 5 European Leagues Combined"
+messi_fallback: config/messi_mls_2025.yaml
+messi_fbref_url: https://fbref.com/en/players/d70ce98e/Lionel-Messi
+# Cristiano Ronaldo seed (Al-Nassr, Saudi Pro League 2024/25) — a second
+# cross-league highlighted comparison player, treated like Messi (NOT part of the
+# 51-player European reference sample).
+ronaldo_seed: config/ronaldo_seed.yaml
+# Seed for metrics FBref serves blank to automated sessions (key passes, take-ons)
+# plus full lines for players who were outside the Big 5 in 2024/25.
+extra_metrics_seed: config/extra_metrics_2425.yaml
+
+# Broad-population reference pool (the SECOND framing alongside the curated 51
+# elite forwards). Built directly from the cached Big-5 2024/25 standard table:
+# every player whose position tokens intersect `positions`, above `min_minutes`.
+# This pool's mean is dragged down by non-elite attackers, so it INFLATES the
+# z-score of a comparison player relative to the curated-elite reference — it is
+# the framing behind the viral "Messi is N sigma" tweet. positions: [FW] keeps it
+# to nominal forwards (~0.45 mean); add MF to widen it to all attackers (~0.30
+# mean, closer to the tweet's ~0.33). Neither is "the" answer; we report both.
+broad_pool:
+  positions: [FW]   # position tokens to include (e.g. [FW] or [FW, MF])
+  min_minutes: 600  # minimum Big-5 minutes to enter the pool
+
+# League-strength multipliers for the SENSITIVITY analysis only (NOT the headline).
+# Rough, assumption-based scalings of cross-league G+A/90 down to a Big-5 baseline.
+# Used to report an adjusted z/percentile row for Messi (MLS) and Ronaldo (SPL).
+league_multipliers:
+  default: 1.0
+  USA-MLS: 0.75
+  KSA-SPL: 0.6
+  KSA-Pro League: 0.6
+  POR-Primeira Liga: 0.85

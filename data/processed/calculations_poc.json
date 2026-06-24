@@ -1,0 +1,872 @@
+{
+  "generated_at": "2026-06-24T15:19:09.643170+00:00",
+  "source": {
+    "players_json": "/Users/jorgetorres/source-code/soccer-goat-data/data/processed/players.json",
+    "players_generated_at": "2026-06-24T15:19:01.420481+00:00",
+    "analysis_generated_at": "2026-06-24T15:19:01.420481+00:00"
+  },
+  "comparison": {
+    "sample_size": 51,
+    "total_players": 53,
+    "european_mean_ga_per90": 0.748,
+    "european_std_ga_per90": 0.286,
+    "messi_ga_per90": 1.76,
+    "messi_z_score": 3.54,
+    "messi_rank": 1,
+    "empirical_percentile": 100.0,
+    "model_percentile_normal": 99.98,
+    "probability_exceeding_messi": 0.00020189124940863743,
+    "one_in_n_observation": 4953,
+    "sample_stats": {
+      "count": 51,
+      "mean": 0.748,
+      "std": 0.286,
+      "min": 0.0,
+      "max": 1.4,
+      "p10": 0.46,
+      "p25": 0.545,
+      "median": 0.71,
+      "p75": 0.87,
+      "p90": 1.12
+    },
+    "distribution": {
+      "min": 0.0,
+      "p25": 0.545,
+      "median": 0.71,
+      "p75": 0.87,
+      "max": 1.4,
+      "cluster_range": [
+        0.46,
+        1.12
+      ],
+      "bins": [
+        {
+          "bin": 1,
+          "low": 0.0,
+          "high": 0.14,
+          "count": 1
+        },
+        {
+          "bin": 2,
+          "low": 0.14,
+          "high": 0.28,
+          "count": 1
+        },
+        {
+          "bin": 3,
+          "low": 0.28,
+          "high": 0.42,
+          "count": 1
+        },
+        {
+          "bin": 4,
+          "low": 0.42,
+          "high": 0.56,
+          "count": 11
+        },
+        {
+          "bin": 5,
+          "low": 0.56,
+          "high": 0.7,
+          "count": 10
+        },
+        {
+          "bin": 6,
+          "low": 0.7,
+          "high": 0.84,
+          "count": 9
+        },
+        {
+          "bin": 7,
+          "low": 0.84,
+          "high": 0.98,
+          "count": 7
+        },
+        {
+          "bin": 8,
+          "low": 0.98,
+          "high": 1.12,
+          "count": 5
+        },
+        {
+          "bin": 9,
+          "low": 1.12,
+          "high": 1.26,
+          "count": 3
+        },
+        {
+          "bin": 10,
+          "low": 1.26,
+          "high": 1.4,
+          "count": 3
+        }
+      ]
+    }
+  },
+  "statistical_rigor": {
+    "Lionel Messi": {
+      "value": 1.76,
+      "reference_n": 51,
+      "reference_mean": 0.748,
+      "reference_std": 0.286,
+      "headline": {
+        "empirical_rank": 1,
+        "field_size": 53,
+        "empirical_percentile": 100.0,
+        "z_score": 3.54,
+        "z_ci_95": [
+          2.92,
+          4.63
+        ],
+        "statement": "#1 of 53; ~3.54sigma above an elite-sample mean (not a population)."
+      },
+      "selection_effect": {
+        "expected_max_z": 2.25,
+        "prob_best_of_field_exceeds": 0.010244655578862338,
+        "one_in_n_best_of_field": 98,
+        "note": "Messi is the selected maximum of the field; P(best of n elite players >= his level) is far larger than the single-draw tail."
+      },
+      "illustrative_tail": {
+        "normal_tail_prob": 0.00020189124940863743,
+        "normal_one_in_n": 4953,
+        "lognormal_tail_prob": 0.007894324205320975,
+        "lognormal_one_in_n": 127,
+        "note": "Single 'odds' figures are unreliable. Normal vs log-normal models swing the '1 in N' by orders of magnitude; treat as illustrative."
+      },
+      "bootstrap": {
+        "z_median": 3.59,
+        "z_lo": 2.92,
+        "z_hi": 4.63,
+        "ci_pct": 95.0,
+        "one_in_n_median": 6004,
+        "one_in_n_lo": 568,
+        "one_in_n_hi": 546235,
+        "n_boot": 10000,
+        "seed": 0
+      },
+      "normality": {
+        "shapiro_wilk": {
+          "statistic": 0.98,
+          "p_value": 0.552,
+          "normal_at_alpha": true
+        },
+        "anderson_darling": {
+          "statistic": 0.404,
+          "critical_value": 0.74,
+          "significance_level_pct": 5.0,
+          "normal_at_alpha": true
+        },
+        "skewness": 0.152,
+        "kurtosis_excess": 0.129,
+        "alpha": 0.05
+      },
+      "grubbs": {
+        "G": 2.614,
+        "G_critical": 3.136,
+        "is_outlier": false,
+        "extreme_value": 0.0,
+        "alpha": 0.05,
+        "n": 51
+      },
+      "generalized_esd": {
+        "n_outliers": 0,
+        "max_tested": 5,
+        "alpha": 0.05,
+        "steps": [
+          {
+            "i": 1,
+            "value": 0.0,
+            "R": 2.614,
+            "lambda": 3.136,
+            "outlier": false
+          },
+          {
+            "i": 2,
+            "value": 1.4,
+            "R": 2.377,
+            "lambda": 3.12,
+            "outlier": false
+          },
+          {
+            "i": 3,
+            "value": 1.32,
+            "R": 2.241,
+            "lambda": 3.103,
+            "outlier": false
+          },
+          {
+            "i": 4,
+            "value": 1.3,
+            "R": 2.313,
+            "lambda": 3.085,
+            "outlier": false
+          },
+          {
+            "i": 5,
+            "value": 1.25,
+            "R": 2.269,
+            "lambda": 3.067,
+            "outlier": false
+          }
+        ]
+      },
+      "league_adjusted": {
+        "league": "USA-MLS",
+        "multiplier": 0.75,
+        "adjusted_value": 1.32,
+        "adjusted_z": 2.0,
+        "adjusted_empirical_percentile": 98.04,
+        "note": "Assumption-based league-strength sensitivity, not a like-for-like figure."
+      }
+    },
+    "Cristiano Ronaldo": {
+      "value": 0.962,
+      "reference_n": 51,
+      "reference_mean": 0.748,
+      "reference_std": 0.286,
+      "headline": {
+        "empirical_rank": 13,
+        "field_size": 53,
+        "empirical_percentile": 77.36,
+        "z_score": 0.75,
+        "z_ci_95": [
+          0.46,
+          1.14
+        ],
+        "statement": "#13 of 53; ~0.75sigma above an elite-sample mean (not a population)."
+      },
+      "selection_effect": {
+        "expected_max_z": 2.25,
+        "prob_best_of_field_exceeds": 0.9999980280482573,
+        "one_in_n_best_of_field": 1,
+        "note": "Messi is the selected maximum of the field; P(best of n elite players >= his level) is far larger than the single-draw tail."
+      },
+      "illustrative_tail": {
+        "normal_tail_prob": 0.2270787968648173,
+        "normal_one_in_n": 4,
+        "lognormal_tail_prob": 0.21352986157492243,
+        "lognormal_one_in_n": 5,
+        "note": "Single 'odds' figures are unreliable. Normal vs log-normal models swing the '1 in N' by orders of magnitude; treat as illustrative."
+      },
+      "bootstrap": {
+        "z_median": 0.76,
+        "z_lo": 0.46,
+        "z_hi": 1.14,
+        "ci_pct": 95.0,
+        "one_in_n_median": 4,
+        "one_in_n_lo": 3,
+        "one_in_n_hi": 8,
+        "n_boot": 10000,
+        "seed": 0
+      },
+      "normality": {
+        "shapiro_wilk": {
+          "statistic": 0.98,
+          "p_value": 0.552,
+          "normal_at_alpha": true
+        },
+        "anderson_darling": {
+          "statistic": 0.404,
+          "critical_value": 0.74,
+          "significance_level_pct": 5.0,
+          "normal_at_alpha": true
+        },
+        "skewness": 0.152,
+        "kurtosis_excess": 0.129,
+        "alpha": 0.05
+      },
+      "grubbs": {
+        "G": 2.614,
+        "G_critical": 3.136,
+        "is_outlier": false,
+        "extreme_value": 0.0,
+        "alpha": 0.05,
+        "n": 51
+      },
+      "generalized_esd": {
+        "n_outliers": 0,
+        "max_tested": 5,
+        "alpha": 0.05,
+        "steps": [
+          {
+            "i": 1,
+            "value": 0.0,
+            "R": 2.614,
+            "lambda": 3.136,
+            "outlier": false
+          },
+          {
+            "i": 2,
+            "value": 1.4,
+            "R": 2.377,
+            "lambda": 3.12,
+            "outlier": false
+          },
+          {
+            "i": 3,
+            "value": 1.32,
+            "R": 2.241,
+            "lambda": 3.103,
+            "outlier": false
+          },
+          {
+            "i": 4,
+            "value": 1.3,
+            "R": 2.313,
+            "lambda": 3.085,
+            "outlier": false
+          },
+          {
+            "i": 5,
+            "value": 1.25,
+            "R": 2.269,
+            "lambda": 3.067,
+            "outlier": false
+          }
+        ]
+      },
+      "league_adjusted": {
+        "league": "KSA-SPL",
+        "multiplier": 0.6,
+        "adjusted_value": 0.577,
+        "adjusted_z": -0.6,
+        "adjusted_empirical_percentile": 27.45,
+        "note": "Assumption-based league-strength sensitivity, not a like-for-like figure."
+      }
+    }
+  },
+  "reference_populations": {
+    "elite": {
+      "label": "Curated elite Big-5 forwards",
+      "description": "51 hand-picked elite Big-5 forwards/attackers. High mean → the most demanding, like-for-like reference. This is the headline framing.",
+      "n": 51,
+      "mean": 0.748,
+      "std": 0.286,
+      "min": 0.0,
+      "max": 1.4,
+      "median": 0.71,
+      "comparison_players": {
+        "Lionel Messi": {
+          "value": 1.76,
+          "empirical_rank": 1,
+          "field_size": 52,
+          "empirical_percentile": 100.0,
+          "z_score": 3.54,
+          "z_ci_95": [
+            2.92,
+            4.63
+          ],
+          "normal_tail_prob": 0.00020189124940863743,
+          "normal_one_in_n": 4953,
+          "lognormal_tail_prob": 0.007894324205320975,
+          "lognormal_one_in_n": 127,
+          "best_of_n": {
+            "n": 51,
+            "expected_max_z": 2.25,
+            "prob_max_exceeds": 0.010244655578862338,
+            "one_in_n": 98
+          },
+          "bootstrap": {
+            "z_median": 3.59,
+            "z_lo": 2.92,
+            "z_hi": 4.63,
+            "ci_pct": 95.0,
+            "one_in_n_median": 6004,
+            "one_in_n_lo": 568,
+            "one_in_n_hi": 546235,
+            "n_boot": 10000,
+            "seed": 0
+          }
+        },
+        "Cristiano Ronaldo": {
+          "value": 0.962,
+          "empirical_rank": 12,
+          "field_size": 52,
+          "empirical_percentile": 78.85,
+          "z_score": 0.75,
+          "z_ci_95": [
+            0.46,
+            1.14
+          ],
+          "normal_tail_prob": 0.2270787968648173,
+          "normal_one_in_n": 4,
+          "lognormal_tail_prob": 0.21352986157492243,
+          "lognormal_one_in_n": 5,
+          "best_of_n": {
+            "n": 51,
+            "expected_max_z": 2.25,
+            "prob_max_exceeds": 0.9999980280482573,
+            "one_in_n": 1
+          },
+          "bootstrap": {
+            "z_median": 0.76,
+            "z_lo": 0.46,
+            "z_hi": 1.14,
+            "ci_pct": 95.0,
+            "one_in_n_median": 4,
+            "one_in_n_lo": 3,
+            "one_in_n_hi": 8,
+            "n_boot": 10000,
+            "seed": 0
+          }
+        }
+      },
+      "statistical_rigor": {
+        "normality": {
+          "shapiro_wilk": {
+            "statistic": 0.98,
+            "p_value": 0.552,
+            "normal_at_alpha": true
+          },
+          "anderson_darling": {
+            "statistic": 0.404,
+            "critical_value": 0.74,
+            "significance_level_pct": 5.0,
+            "normal_at_alpha": true
+          },
+          "skewness": 0.152,
+          "kurtosis_excess": 0.129,
+          "alpha": 0.05
+        },
+        "grubbs": {
+          "G": 2.614,
+          "G_critical": 3.136,
+          "is_outlier": false,
+          "extreme_value": 0.0,
+          "alpha": 0.05,
+          "n": 51
+        },
+        "generalized_esd": {
+          "n_outliers": 0,
+          "max_tested": 5,
+          "alpha": 0.05,
+          "steps": [
+            {
+              "i": 1,
+              "value": 0.0,
+              "R": 2.614,
+              "lambda": 3.136,
+              "outlier": false
+            },
+            {
+              "i": 2,
+              "value": 1.4,
+              "R": 2.377,
+              "lambda": 3.12,
+              "outlier": false
+            },
+            {
+              "i": 3,
+              "value": 1.32,
+              "R": 2.241,
+              "lambda": 3.103,
+              "outlier": false
+            },
+            {
+              "i": 4,
+              "value": 1.3,
+              "R": 2.313,
+              "lambda": 3.085,
+              "outlier": false
+            },
+            {
+              "i": 5,
+              "value": 1.25,
+              "R": 2.269,
+              "lambda": 3.067,
+              "outlier": false
+            }
+          ]
+        },
+        "tail_count_diagnostic": {
+          "n": 51,
+          "mean": 0.748,
+          "std": 0.286,
+          "max_observed_z": 2.28,
+          "fat_tailed": false,
+          "bins": [
+            {
+              "k": 2,
+              "expected_count_under_normal": 1.16026,
+              "observed_count": 1
+            },
+            {
+              "k": 3,
+              "expected_count_under_normal": 0.06884,
+              "observed_count": 0
+            },
+            {
+              "k": 4,
+              "expected_count_under_normal": 0.00162,
+              "observed_count": 0
+            },
+            {
+              "k": 5,
+              "expected_count_under_normal": 1e-05,
+              "observed_count": 0
+            },
+            {
+              "k": 6,
+              "expected_count_under_normal": 0.0,
+              "observed_count": 0
+            }
+          ],
+          "interpretation": "Observed 0 player(s) beyond 3σ vs 0.06884 expected (max observed 2.28σ) → tail counts are broadly consistent with a normal; the issue here is elite-sample distance + estimation error, not fat tails."
+        }
+      }
+    },
+    "broad": {
+      "label": "Broad Big-5 attacker pool",
+      "description": "All Big-5 2024/25 players with position in ['FW'] and >= 600 minutes (446 players). Mean is dragged down by non-elite attackers, which INFLATES z-scores; this is the framing behind the viral tweet.",
+      "n": 446,
+      "mean": 0.451,
+      "std": 0.247,
+      "min": 0.0,
+      "max": 1.49,
+      "median": 0.43,
+      "comparison_players": {
+        "Lionel Messi": {
+          "value": 1.76,
+          "empirical_rank": 1,
+          "field_size": 447,
+          "empirical_percentile": 100.0,
+          "z_score": 5.3,
+          "z_ci_95": [
+            4.83,
+            5.86
+          ],
+          "normal_tail_prob": 5.8455988704874515e-08,
+          "normal_one_in_n": 17106887,
+          "lognormal_tail_prob": 0.005279998026632987,
+          "lognormal_one_in_n": 189,
+          "best_of_n": {
+            "n": 446,
+            "expected_max_z": 2.99,
+            "prob_max_exceeds": 2.6071031874241868e-05,
+            "one_in_n": 38357
+          },
+          "bootstrap": {
+            "z_median": 5.31,
+            "z_lo": 4.83,
+            "z_hi": 5.86,
+            "ci_pct": 95.0,
+            "one_in_n_median": 18513242,
+            "one_in_n_lo": 1441366,
+            "one_in_n_hi": 421494444,
+            "n_boot": 10000,
+            "seed": 0
+          }
+        },
+        "Cristiano Ronaldo": {
+          "value": 0.962,
+          "empirical_rank": 17,
+          "field_size": 447,
+          "empirical_percentile": 96.42,
+          "z_score": 2.07,
+          "z_ci_95": [
+            1.85,
+            2.33
+          ],
+          "normal_tail_prob": 0.01925223668566869,
+          "normal_one_in_n": 52,
+          "lognormal_tail_prob": 0.06406294717897003,
+          "lognormal_one_in_n": 16,
+          "best_of_n": {
+            "n": 446,
+            "expected_max_z": 2.99,
+            "prob_max_exceeds": 0.9998283801358211,
+            "one_in_n": 1
+          },
+          "bootstrap": {
+            "z_median": 2.08,
+            "z_lo": 1.85,
+            "z_hi": 2.33,
+            "ci_pct": 95.0,
+            "one_in_n_median": 53,
+            "one_in_n_lo": 31,
+            "one_in_n_hi": 101,
+            "n_boot": 10000,
+            "seed": 0
+          }
+        }
+      },
+      "statistical_rigor": {
+        "normality": {
+          "shapiro_wilk": {
+            "statistic": 0.957,
+            "p_value": 0.0,
+            "normal_at_alpha": false
+          },
+          "anderson_darling": {
+            "statistic": 3.389,
+            "critical_value": 0.751,
+            "significance_level_pct": 5.0,
+            "normal_at_alpha": false
+          },
+          "skewness": 0.894,
+          "kurtosis_excess": 1.426,
+          "alpha": 0.05
+        },
+        "grubbs": {
+          "G": 4.206,
+          "G_critical": 3.833,
+          "is_outlier": true,
+          "extreme_value": 1.49,
+          "alpha": 0.05,
+          "n": 446
+        },
+        "generalized_esd": {
+          "n_outliers": 2,
+          "max_tested": 5,
+          "alpha": 0.05,
+          "steps": [
+            {
+              "i": 1,
+              "value": 1.49,
+              "R": 4.206,
+              "lambda": 3.833,
+              "outlier": true
+            },
+            {
+              "i": 2,
+              "value": 1.4,
+              "R": 3.926,
+              "lambda": 3.831,
+              "outlier": true
+            },
+            {
+              "i": 3,
+              "value": 1.32,
+              "R": 3.665,
+              "lambda": 3.83,
+              "outlier": false
+            },
+            {
+              "i": 4,
+              "value": 1.3,
+              "R": 3.641,
+              "lambda": 3.829,
+              "outlier": false
+            },
+            {
+              "i": 5,
+              "value": 1.26,
+              "R": 3.529,
+              "lambda": 3.828,
+              "outlier": false
+            }
+          ]
+        },
+        "tail_count_diagnostic": {
+          "n": 446,
+          "mean": 0.451,
+          "std": 0.247,
+          "max_observed_z": 4.21,
+          "fat_tailed": true,
+          "bins": [
+            {
+              "k": 2,
+              "expected_count_under_normal": 10.14656,
+              "observed_count": 18
+            },
+            {
+              "k": 3,
+              "expected_count_under_normal": 0.60205,
+              "observed_count": 6
+            },
+            {
+              "k": 4,
+              "expected_count_under_normal": 0.01413,
+              "observed_count": 1
+            },
+            {
+              "k": 5,
+              "expected_count_under_normal": 0.00013,
+              "observed_count": 0
+            },
+            {
+              "k": 6,
+              "expected_count_under_normal": 0.0,
+              "observed_count": 0
+            }
+          ],
+          "interpretation": "Observed 1 player(s) beyond 4σ vs 0.01413 expected under normal, and 6 beyond 3σ vs 0.60205 expected (max observed 4.21σ) → distribution is fat-tailed; σ-based '1 in N' odds are not valid for this pool."
+        }
+      },
+      "filter": {
+        "positions": [
+          "FW"
+        ],
+        "min_minutes": 600.0,
+        "source": "FBref Big 5 European Leagues Combined 2024/25 (cached standard table)"
+      },
+      "top_contributors": [
+        {
+          "player": "Omar Marmoush",
+          "team": "Frankfurt",
+          "league": "GER-Bundesliga",
+          "position": "FW,MF",
+          "minutes": 1448,
+          "ga_per90": 1.49
+        },
+        {
+          "player": "Ousmane Dembélé",
+          "team": "PSG",
+          "league": "FRA-Ligue 1",
+          "position": "FW",
+          "minutes": 1730,
+          "ga_per90": 1.4
+        },
+        {
+          "player": "Harry Kane",
+          "team": "Bayern Munich",
+          "league": "GER-Bundesliga",
+          "position": "FW",
+          "minutes": 2381,
+          "ga_per90": 1.32
+        },
+        {
+          "player": "Ferrán Torres",
+          "team": "Barcelona",
+          "league": "ESP-La Liga",
+          "position": "FW,MF",
+          "minutes": 1106,
+          "ga_per90": 1.3
+        },
+        {
+          "player": "Alexander Sørloth",
+          "team": "Atlético Madrid",
+          "league": "ESP-La Liga",
+          "position": "FW",
+          "minutes": 1566,
+          "ga_per90": 1.26
+        },
+        {
+          "player": "Mateo Retegui",
+          "team": "Atalanta",
+          "league": "ITA-Serie A",
+          "position": "FW",
+          "minutes": 2383,
+          "ga_per90": 1.25
+        },
+        {
+          "player": "Patrik Schick",
+          "team": "Leverkusen",
+          "league": "GER-Bundesliga",
+          "position": "FW",
+          "minutes": 1684,
+          "ga_per90": 1.12
+        },
+        {
+          "player": "Amine Gouiri",
+          "team": "Marseille",
+          "league": "FRA-Ligue 1",
+          "position": "FW",
+          "minutes": 1048,
+          "ga_per90": 1.12
+        },
+        {
+          "player": "Mika Biereth",
+          "team": "Monaco",
+          "league": "FRA-Ligue 1",
+          "position": "FW",
+          "minutes": 1228,
+          "ga_per90": 1.1
+        },
+        {
+          "player": "Gonçalo Ramos",
+          "team": "PSG",
+          "league": "FRA-Ligue 1",
+          "position": "FW",
+          "minutes": 1066,
+          "ga_per90": 1.1
+        }
+      ]
+    },
+    "note": "The broad pool inflates z because its mean is dragged down by non-elite attackers; the elite pool is a far more demanding reference. Neither is 'the' answer — they answer different questions, and the σ value depends entirely on which reference population you choose."
+  },
+  "secondary_metrics": {
+    "npxg_xag_per90": {
+      "available": false,
+      "players_with_value": 0,
+      "note": "npxG+xAG/90 would be a more stable secondary metric than raw G+A/90, but FBref serves the expected-goals columns blank to scrapers for the cached 2024/25 standard/shooting tables (and the Saudi/MLS seeds have no xG family), so it is unavailable for this dataset."
+    }
+  },
+  "rankings_top10": [
+    {
+      "rank": 1,
+      "player": "Lionel Messi",
+      "ga_per90": 1.76,
+      "league": "USA-MLS"
+    },
+    {
+      "rank": 2,
+      "player": "Ousmane Dembélé",
+      "ga_per90": 1.4,
+      "league": "FRA-Ligue 1"
+    },
+    {
+      "rank": 3,
+      "player": "Harry Kane",
+      "ga_per90": 1.32,
+      "league": "GER-Bundesliga"
+    },
+    {
+      "rank": 4,
+      "player": "Ferrán Torres",
+      "ga_per90": 1.3,
+      "league": "ESP-La Liga"
+    },
+    {
+      "rank": 5,
+      "player": "Mohamed Salah",
+      "ga_per90": 1.25,
+      "league": "ENG-Premier League"
+    },
+    {
+      "rank": 6,
+      "player": "Viktor Gyökeres",
+      "ga_per90": 1.22,
+      "league": "POR-Primeira Liga"
+    },
+    {
+      "rank": 7,
+      "player": "Patrik Schick",
+      "ga_per90": 1.12,
+      "league": "GER-Bundesliga"
+    },
+    {
+      "rank": 8,
+      "player": "Georges Mikautadze",
+      "ga_per90": 1.06,
+      "league": "FRA-Ligue 1"
+    },
+    {
+      "rank": 9,
+      "player": "Kylian Mbappé",
+      "ga_per90": 1.05,
+      "league": "ESP-La Liga"
+    },
+    {
+      "rank": 10,
+      "player": "Michael Olise",
+      "ga_per90": 1.04,
+      "league": "GER-Bundesliga"
+    }
+  ],
+  "methodology": {
+    "metric": "goals + assists per 90 minutes",
+    "reference_sample": "51 curated elite Big 5 forwards/attackers",
+    "comparison": "Messi (MLS 2025) & Ronaldo (SPL 2024/25) vs European reference sample (both excluded from mean/std)",
+    "headline_metric": "empirical rank + percentile within the observed field",
+    "caveats": [
+      "Headline is empirical: Messi is #1 of the field, ~3.5–3.6σ above an ELITE sample mean — this is distance from an elite group, NOT population rarity.",
+      "Selection effect: Messi is the SELECTED MAXIMUM of the field. P(best of the reference field ≥ Messi) ≈ ~1 in 98 — far more likely than the single-draw tail suggests.",
+      "Estimation error: the z-score's 95% bootstrap CI implies '1 in N' anywhere from ~568 to ~546,235. A single 'odds' figure is therefore unreliable.",
+      "Model sensitivity: the normal tail gives ~1 in 4,953 while a log-normal fit gives ~1 in 127 — an orders-of-magnitude swing, so these tail odds are ILLUSTRATIVE ONLY.",
+      "Normality: the sample PASSES formal normality tests (Shapiro-Wilk p=0.552), so the old 'right-skewed' claim is wrong; the real issue is tail extrapolation + estimation error, not skew.",
+      "League adjustment (assumption, not headline): scaling Messi's MLS rate by ×0.75 still leaves him ~top 1–3% of the European field (adjusted percentile ≈ 98.04%).",
+      "Cross-league, unadjusted: MLS/SPL vs Big 5 are compared without league-strength adjustment in the headline, so comparisons are indicative."
+    ]
+  }
+}

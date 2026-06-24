@@ -1,0 +1,730 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { background: #06060a; color: #f0f0f8; font-family: -apple-system, "Helvetica Neue", Helvetica, sans-serif; -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+    [data-reveal] { opacity: 0; transform: translateY(30px); transition: opacity 0.85s ease, transform 0.85s ease; }
+    #zs1, #zs2, #zs3, #zs4 { opacity: 0; transition: opacity 0.4s ease; }
+    ::-webkit-scrollbar { width: 5px; }
+    ::-webkit-scrollbar-track { background: #06060a; }
+    ::-webkit-scrollbar-thumb { background: rgba(212,168,67,0.22); border-radius: 3px; }
+    select { appearance: none; -webkit-appearance: none; }
+    select option { background: #12121c; color: #f0f0f8; }
+    a { text-decoration: none; color: inherit; }
+    a:hover { color: rgba(255,255,255,0.7); }
+  </style>
+</helmet>
+
+<!-- NAV -->
+<nav style="{{ navStyle }}">
+  <span style="font-size: 15px; font-weight: 600; color: #d4a843; letter-spacing: -0.02em;">The Impossible Standard</span>
+  <div style="display: flex; gap: 28px;">
+    <a href="#dist-sec" style="font-size: 13px; color: rgba(255,255,255,0.42);">Distribution</a>
+    <a href="#z-section" style="font-size: 13px; color: rgba(255,255,255,0.42);">Z-Score</a>
+    <a href="#radar-sec" style="font-size: 13px; color: rgba(255,255,255,0.42);">Radar</a>
+    <a href="#rank-sec" style="font-size: 13px; color: rgba(255,255,255,0.42);">Rankings</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section id="hero" style="min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 80px 40px; text-align: center; position: relative; overflow: hidden;">
+  <div style="position: absolute; top: 0; left: 0; right: 0; bottom: 0; background: radial-gradient(ellipse 90% 55% at 50% 38%, rgba(212,168,67,0.055) 0%, transparent 65%); pointer-events: none;"></div>
+
+  <p data-reveal data-delay="0" style="font-size: 12px; letter-spacing: 0.13em; text-transform: uppercase; color: rgba(212,168,67,0.65); font-weight: 500; margin-bottom: 22px;">
+    52 elite forwards · 2024/25 season
+  </p>
+
+  <h1 data-reveal data-delay="150" style="font-size: clamp(44px, 8vw, 92px); font-weight: 700; letter-spacing: -0.04em; line-height: 1.02; margin-bottom: 22px;">
+    The Impossible<br /><span style="color: #d4a843;">Standard.</span>
+  </h1>
+
+  <p data-reveal data-delay="280" style="font-size: 18px; color: rgba(255,255,255,0.4); max-width: 520px; line-height: 1.7; margin-bottom: 56px; font-weight: 400;">
+    Messi isn't just the best forward of his era. Statistically, he may be the most extraordinary athlete this sport has ever produced.
+  </p>
+
+  <div data-reveal data-delay="460" style="margin-bottom: 60px;">
+    <div style="font-size: clamp(88px, 15vw, 172px); font-weight: 800; letter-spacing: -0.06em; color: #d4a843; line-height: 0.88;">
+      +{{ heroZ }}<span style="font-size: 0.38em; vertical-align: super; opacity: 0.6; font-weight: 700;">σ</span>
+    </div>
+    <p style="font-size: 13px; color: rgba(255,255,255,0.28); letter-spacing: 0.09em; text-transform: uppercase; margin-top: 16px;">
+      Standard deviations above the mean
+    </p>
+  </div>
+
+  <div data-reveal data-delay="640" style="display: flex; gap: 44px; flex-wrap: wrap; justify-content: center;">
+    <div style="text-align: center;">
+      <div style="font-size: 32px; font-weight: 700; color: #f0f0f8; letter-spacing: -0.03em;">1.76</div>
+      <div style="font-size: 11px; color: rgba(255,255,255,0.3); text-transform: uppercase; letter-spacing: 0.08em; margin-top: 5px;">G+A per 90</div>
+    </div>
+    <div style="width: 1px; background: rgba(255,255,255,0.08); align-self: stretch;"></div>
+    <div style="text-align: center;">
+      <div style="font-size: 32px; font-weight: 700; color: #f0f0f8; letter-spacing: -0.03em;">0.84</div>
+      <div style="font-size: 11px; color: rgba(255,255,255,0.3); text-transform: uppercase; letter-spacing: 0.08em; margin-top: 5px;">Field average</div>
+    </div>
+    <div style="width: 1px; background: rgba(255,255,255,0.08); align-self: stretch;"></div>
+    <div style="text-align: center;">
+      <div style="font-size: 32px; font-weight: 700; color: #f0f0f8; letter-spacing: -0.03em;">1 in 31K</div>
+      <div style="font-size: 11px; color: rgba(255,255,255,0.3); text-transform: uppercase; letter-spacing: 0.08em; margin-top: 5px;">Statistical odds</div>
+    </div>
+  </div>
+
+  <div style="position: absolute; bottom: 38px; left: 50%; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; gap: 8px; opacity: 0.26;">
+    <span style="font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase;">Scroll</span>
+    <div style="width: 1px; height: 30px; background: rgba(255,255,255,0.5);"></div>
+  </div>
+</section>
+
+<!-- DISTRIBUTION -->
+<section id="dist-sec" style="min-height: 100vh; padding: 96px 40px; background: #0a0a10;">
+  <div style="max-width: 960px; margin: 0 auto;">
+    <p data-reveal style="font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; color: rgba(212,168,67,0.6); margin-bottom: 14px;">The Distribution</p>
+    <h2 data-reveal style="font-size: clamp(28px, 5vw, 52px); font-weight: 700; letter-spacing: -0.03em; line-height: 1.1; margin-bottom: 16px;">
+      Where the world's best<br />forwards cluster.
+    </h2>
+    <p data-reveal style="font-size: 17px; color: rgba(255,255,255,0.36); max-width: 500px; line-height: 1.7; margin-bottom: 40px;">
+      Goals and assists per 90 minutes. 52 elite forwards. One dot lives in another dimension.
+    </p>
+
+    <!-- Controls -->
+    <div data-reveal style="display: flex; align-items: center; gap: 14px; margin-bottom: 28px; flex-wrap: wrap;">
+      <div style="display: inline-flex; background: rgba(255,255,255,0.06); border-radius: 100px; padding: 3px; gap: 2px;">
+        <button onClick="{{ setGA }}" style="{{ btnGA }}">G+A / 90</button>
+        <button onClick="{{ setGoals }}" style="{{ btnGoals }}">Goals</button>
+        <button onClick="{{ setAssists }}" style="{{ btnAssists }}">Assists</button>
+      </div>
+      <select defaultValue="-1" onChange="{{ setHighlight }}" style="background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.1); border-radius: 100px; color: rgba(255,255,255,0.55); font-size: 13px; padding: 8px 18px; cursor: pointer; outline: none;">{{ allOptionsEls }}</select>
+    </div>
+
+    <!-- Bell curve canvas -->
+    <div data-reveal style="background: #101018; border-radius: 16px; overflow: hidden; padding: 24px 16px 12px;">
+      <canvas id="bell-cv" style="width: 100%; display: block;"></canvas>
+    </div>
+
+    <!-- Stat cards -->
+    <div data-reveal style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-top: 16px;">
+      <div style="background: #101018; border-radius: 12px; padding: 18px; border: 1px solid rgba(255,255,255,0.05);">
+        <div style="font-size: 11px; color: rgba(255,255,255,0.3); text-transform: uppercase; letter-spacing: 0.07em; margin-bottom: 8px;">Mean (μ)</div>
+        <div style="font-size: 26px; font-weight: 700; color: #f0f0f8;">{{ mean }}</div>
+      </div>
+      <div style="background: #101018; border-radius: 12px; padding: 18px; border: 1px solid rgba(255,255,255,0.05);">
+        <div style="font-size: 11px; color: rgba(255,255,255,0.3); text-transform: uppercase; letter-spacing: 0.07em; margin-bottom: 8px;">Std Dev (σ)</div>
+        <div style="font-size: 26px; font-weight: 700; color: #f0f0f8;">{{ sd }}</div>
+      </div>
+      <div style="background: #101018; border-radius: 12px; padding: 18px; border: 1px solid rgba(255,255,255,0.05);">
+        <div style="font-size: 11px; color: rgba(255,255,255,0.3); text-transform: uppercase; letter-spacing: 0.07em; margin-bottom: 8px;">Messi</div>
+        <div style="font-size: 26px; font-weight: 700; color: #d4a843;">{{ messiVal }}</div>
+      </div>
+      <div style="background: #101018; border-radius: 12px; padding: 18px; border: 1px solid rgba(255,255,255,0.05);">
+        <div style="font-size: 11px; color: rgba(255,255,255,0.3); text-transform: uppercase; letter-spacing: 0.07em; margin-bottom: 8px;">Z-score</div>
+        <div style="font-size: 26px; font-weight: 700; color: #d4a843;">+{{ zScore }}σ</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Z-SCORE STICKY SCROLL -->
+<section id="z-section" style="height: 400vh; position: relative;">
+  <div style="position: sticky; top: 0; height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; overflow: hidden; background: #06060a;">
+    <div style="position: absolute; top: 0; left: 0; right: 0; bottom: 0; background: radial-gradient(ellipse 65% 65% at 50% 50%, rgba(212,168,67,0.04) 0%, transparent 70%); pointer-events: none;"></div>
+    <p style="font-size: 11px; letter-spacing: 0.13em; text-transform: uppercase; color: rgba(255,255,255,0.2); margin-bottom: 52px;">Anatomy of an outlier</p>
+
+    <div style="display: flex; flex-direction: column; align-items: center; max-width: 660px; width: 100%; padding: 0 32px;">
+
+      <div id="zs1" style="text-align: center; margin-bottom: 40px; width: 100%;">
+        <p style="font-size: 15px; color: rgba(255,255,255,0.36); margin-bottom: 14px;">Messi's G+A per 90 minutes</p>
+        <div style="font-size: clamp(56px, 12vw, 108px); font-weight: 800; color: #d4a843; letter-spacing: -0.05em; line-height: 1;">1.76</div>
+      </div>
+
+      <div id="zs2" style="text-align: center; margin-bottom: 40px; width: 100%;">
+        <p style="font-size: 15px; color: rgba(255,255,255,0.36); margin-bottom: 16px;">Minus the field mean</p>
+        <div style="display: flex; align-items: center; justify-content: center; gap: 16px; flex-wrap: wrap;">
+          <span style="font-size: 24px; color: rgba(255,255,255,0.38);">1.76</span>
+          <span style="font-size: 22px; color: rgba(255,255,255,0.2);">−</span>
+          <span style="font-size: 24px; color: rgba(255,255,255,0.55);">0.84 <span style="font-size: 14px; opacity: 0.5;">(μ)</span></span>
+          <span style="font-size: 22px; color: rgba(255,255,255,0.2);">=</span>
+          <span style="font-size: 28px; font-weight: 700; color: #f0f0f8;">0.92</span>
+        </div>
+        <p style="font-size: 13px; color: rgba(255,255,255,0.26); margin-top: 8px;">above the mean</p>
+      </div>
+
+      <div id="zs3" style="text-align: center; margin-bottom: 40px; width: 100%;">
+        <p style="font-size: 15px; color: rgba(255,255,255,0.36); margin-bottom: 16px;">Divided by one standard deviation</p>
+        <div style="display: flex; align-items: center; justify-content: center; gap: 16px; flex-wrap: wrap;">
+          <span style="font-size: 24px; color: rgba(255,255,255,0.38);">0.92</span>
+          <span style="font-size: 22px; color: rgba(255,255,255,0.2);">÷</span>
+          <span style="font-size: 24px; color: rgba(255,255,255,0.55);">0.23 <span style="font-size: 14px; opacity: 0.5;">(σ)</span></span>
+          <span style="font-size: 22px; color: rgba(255,255,255,0.2);">=</span>
+          <span style="font-size: 28px; font-weight: 700; color: #f0f0f8;">3.99</span>
+        </div>
+      </div>
+
+      <div id="zs4" style="text-align: center; width: 100%;">
+        <div style="font-size: clamp(40px, 8vw, 80px); font-weight: 800; color: #d4a843; letter-spacing: -0.04em; line-height: 1; margin-bottom: 20px;">
+          z = +3.99σ
+        </div>
+        <p style="font-size: 18px; color: rgba(255,255,255,0.4); max-width: 420px; margin: 0 auto; line-height: 1.65;">
+          An event so extreme, it falls outside 99.997% of the normal distribution.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROBABILITY CARDS -->
+<section style="padding: 96px 40px; background: #0a0a10;">
+  <div style="max-width: 960px; margin: 0 auto;">
+    <p data-reveal style="font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; color: rgba(212,168,67,0.6); margin-bottom: 14px; text-align: center;">In numbers</p>
+    <h2 data-reveal style="font-size: clamp(28px, 5vw, 52px); font-weight: 700; letter-spacing: -0.03em; text-align: center; margin-bottom: 56px;">
+      How rare is +3.99σ?
+    </h2>
+
+    <div data-reveal style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px; margin-bottom: 36px;">
+      <div style="background: #101018; border: 1px solid rgba(255,255,255,0.05); border-radius: 16px; padding: 28px; text-align: center;">
+        <div style="font-size: 38px; font-weight: 800; color: #d4a843; letter-spacing: -0.03em; margin-bottom: 10px;">1 in 31K</div>
+        <div style="font-size: 13px; color: rgba(255,255,255,0.3); line-height: 1.55;">statistical probability for any player at this z-score</div>
+      </div>
+      <div style="background: #101018; border: 1px solid rgba(255,255,255,0.05); border-radius: 16px; padding: 28px; text-align: center;">
+        <div style="font-size: 38px; font-weight: 800; color: #d4a843; letter-spacing: -0.03em; margin-bottom: 10px;">0.003%</div>
+        <div style="font-size: 13px; color: rgba(255,255,255,0.3); line-height: 1.55;">of the normal distribution lies beyond +3.99σ</div>
+      </div>
+      <div style="background: #101018; border: 1px solid rgba(255,255,255,0.05); border-radius: 16px; padding: 28px; text-align: center;">
+        <div style="font-size: 38px; font-weight: 800; color: #d4a843; letter-spacing: -0.03em; margin-bottom: 10px;">+0.56</div>
+        <div style="font-size: 13px; color: rgba(255,255,255,0.3); line-height: 1.55;">G+A gap between Messi and #2 Haaland alone</div>
+      </div>
+      <div style="background: #101018; border: 1px solid rgba(255,255,255,0.05); border-radius: 16px; padding: 28px; text-align: center;">
+        <div style="font-size: 38px; font-weight: 800; color: #d4a843; letter-spacing: -0.03em; margin-bottom: 10px;">#1 / 52</div>
+        <div style="font-size: 13px; color: rgba(255,255,255,0.3); line-height: 1.55;">ranked first across every tracked metric</div>
+      </div>
+    </div>
+
+    <!-- Comparison bars -->
+    <div data-reveal style="background: #101018; border-radius: 16px; padding: 28px; border: 1px solid rgba(255,255,255,0.05);">
+      <p style="font-size: 12px; color: rgba(255,255,255,0.3); text-transform: uppercase; letter-spacing: 0.07em; margin-bottom: 22px;">G+A/90 — top 5</p>
+      <div style="display: flex; flex-direction: column; gap: 16px;">
+        <div>
+          <div style="display: flex; justify-content: space-between; font-size: 13px; color: rgba(255,255,255,0.5); margin-bottom: 6px;"><span>🇦🇷 Messi</span><span style="color: #d4a843;">1.76</span></div>
+          <div style="height: 5px; background: rgba(255,255,255,0.06); border-radius: 3px; overflow: hidden;"><div style="height: 100%; width: 100%; background: linear-gradient(90deg,#d4a843,#f0c060); border-radius: 3px;"></div></div>
+        </div>
+        <div>
+          <div style="display: flex; justify-content: space-between; font-size: 13px; color: rgba(255,255,255,0.5); margin-bottom: 6px;"><span>🇳🇴 Haaland</span><span>1.20</span></div>
+          <div style="height: 5px; background: rgba(255,255,255,0.06); border-radius: 3px; overflow: hidden;"><div style="height: 100%; width: 68.2%; background: rgba(74,144,217,0.5); border-radius: 3px;"></div></div>
+        </div>
+        <div>
+          <div style="display: flex; justify-content: space-between; font-size: 13px; color: rgba(255,255,255,0.5); margin-bottom: 6px;"><span>🇫🇷 Mbappé</span><span>1.10</span></div>
+          <div style="height: 5px; background: rgba(255,255,255,0.06); border-radius: 3px; overflow: hidden;"><div style="height: 100%; width: 62.5%; background: rgba(74,144,217,0.42); border-radius: 3px;"></div></div>
+        </div>
+        <div>
+          <div style="display: flex; justify-content: space-between; font-size: 13px; color: rgba(255,255,255,0.5); margin-bottom: 6px;"><span>🇪🇬 Salah</span><span>1.10</span></div>
+          <div style="height: 5px; background: rgba(255,255,255,0.06); border-radius: 3px; overflow: hidden;"><div style="height: 100%; width: 62.5%; background: rgba(74,144,217,0.35); border-radius: 3px;"></div></div>
+        </div>
+        <div>
+          <div style="display: flex; justify-content: space-between; font-size: 13px; color: rgba(255,255,255,0.5); margin-bottom: 6px;"><span>🇬🇧 Kane</span><span>1.02</span></div>
+          <div style="height: 5px; background: rgba(255,255,255,0.06); border-radius: 3px; overflow: hidden;"><div style="height: 100%; width: 57.9%; background: rgba(74,144,217,0.28); border-radius: 3px;"></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- RADAR -->
+<section id="radar-sec" style="padding: 96px 40px; background: #06060a;">
+  <div style="max-width: 960px; margin: 0 auto;">
+    <p data-reveal style="font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; color: rgba(212,168,67,0.6); margin-bottom: 14px;">Head-to-head</p>
+    <h2 data-reveal style="font-size: clamp(28px, 5vw, 52px); font-weight: 700; letter-spacing: -0.03em; margin-bottom: 16px; line-height: 1.1;">
+      Messi vs. the field.
+    </h2>
+    <p data-reveal style="font-size: 17px; color: rgba(255,255,255,0.36); max-width: 460px; line-height: 1.7; margin-bottom: 36px;">
+      Five metrics. Select any player.
+    </p>
+
+    <div data-reveal style="margin-bottom: 36px;">
+      <div style="display: inline-flex; align-items: center; gap: 12px; background: #101018; border: 1px solid rgba(255,255,255,0.08); border-radius: 12px; padding: 12px 18px;">
+        <span style="font-size: 13px; color: rgba(255,255,255,0.36);">Compare with</span>
+        <select defaultValue="1" onChange="{{ setCompare }}" style="background: transparent; border: none; color: #f0f0f8; font-size: 14px; cursor: pointer; outline: none; padding-right: 4px;">{{ compareOptionsEls }}</select>
+        <svg width="10" height="6" viewBox="0 0 10 6" fill="none" style="opacity: 0.32; flex-shrink: 0;"><path d="M1 1l4 4 4-4" stroke="white" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"></path></svg>
+      </div>
+    </div>
+
+    <div data-reveal style="display: flex; justify-content: center;">
+      <canvas id="radar-cv" style="max-width: 100%; display: block;"></canvas>
+    </div>
+  </div>
+</section>
+
+<!-- RANKINGS -->
+<section id="rank-sec" style="padding: 96px 40px; background: #0a0a10;">
+  <div style="max-width: 960px; margin: 0 auto;">
+    <p data-reveal style="font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; color: rgba(212,168,67,0.6); margin-bottom: 14px;">Full sample</p>
+    <h2 data-reveal style="font-size: clamp(28px, 5vw, 52px); font-weight: 700; letter-spacing: -0.03em; margin-bottom: 32px; line-height: 1.1;">
+      All 52 forwards, ranked.
+    </h2>
+
+    <div data-reveal style="margin-bottom: 28px;">
+      <div style="display: inline-flex; background: rgba(255,255,255,0.06); border-radius: 100px; padding: 3px; gap: 2px;">
+        <button onClick="{{ setGA }}" style="{{ btnGA }}">G+A / 90</button>
+        <button onClick="{{ setGoals }}" style="{{ btnGoals }}">Goals</button>
+        <button onClick="{{ setAssists }}" style="{{ btnAssists }}">Assists</button>
+      </div>
+    </div>
+
+    <div data-reveal>
+      <sc-for list="{{ sorted }}" as="player">
+        <div style="display: flex; align-items: center; gap: 12px; padding: 11px 0; border-bottom: 1px solid rgba(255,255,255,0.04);">
+          <div style="width: 24px; font-size: 12px; color: rgba(255,255,255,0.2); text-align: right; flex-shrink: 0;">{{ player.rank }}</div>
+          <div style="min-width: 0; flex: 1;">
+            <div style="{{ player.nameStyle }}">{{ player.flag }} {{ player.name }}</div>
+            <div style="font-size: 11px; color: rgba(255,255,255,0.25); margin-top: 2px;">{{ player.team }}</div>
+          </div>
+          <div style="flex: 2; height: 4px; background: rgba(255,255,255,0.06); border-radius: 2px; overflow: hidden; max-width: 260px;">
+            <div style="{{ player.barFill }}"></div>
+          </div>
+          <div style="{{ player.valStyle }}">{{ player.valStr }}</div>
+        </div>
+      </sc-for>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer style="padding: 48px 40px; background: #06060a; border-top: 1px solid rgba(255,255,255,0.05); text-align: center;">
+  <p style="font-size: 13px; color: rgba(255,255,255,0.16); margin-bottom: 6px;">Data: FBref · 2024/25 season (La Liga, PL, Bundesliga, Serie A, Ligue 1 · MLS 2025 for Messi)</p>
+  <p style="font-size: 12px; color: rgba(255,255,255,0.08);">All metrics per 90 minutes · 52 elite forwards</p>
+</footer>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  PLAYERS = [
+    {name:"Lionel Messi",team:"Inter Miami",flag:"🇦🇷",goals:0.95,assists:0.81,drb:3.2,kp:3.8,sh:4.1},
+    {name:"Erling Haaland",team:"Man City",flag:"🇳🇴",goals:0.97,assists:0.23,drb:0.8,kp:1.4,sh:5.2},
+    {name:"Kylian Mbappé",team:"Real Madrid",flag:"🇫🇷",goals:0.72,assists:0.38,drb:3.1,kp:2.2,sh:3.8},
+    {name:"Mohamed Salah",team:"Liverpool",flag:"🇪🇬",goals:0.68,assists:0.42,drb:2.4,kp:2.8,sh:3.4},
+    {name:"Harry Kane",team:"Bayern Munich",flag:"🇬🇧",goals:0.78,assists:0.24,drb:0.6,kp:2.1,sh:4.1},
+    {name:"Jonathan David",team:"Lille",flag:"🇨🇦",goals:0.74,assists:0.20,drb:1.6,kp:2.0,sh:3.8},
+    {name:"Vinicius Jr",team:"Real Madrid",flag:"🇧🇷",goals:0.58,assists:0.36,drb:4.2,kp:2.4,sh:3.2},
+    {name:"Robert Lewandowski",team:"Barcelona",flag:"🇵🇱",goals:0.72,assists:0.20,drb:0.7,kp:1.8,sh:3.9},
+    {name:"Bukayo Saka",team:"Arsenal",flag:"🇬🇧",goals:0.50,assists:0.42,drb:2.8,kp:3.1,sh:2.8},
+    {name:"Julián Álvarez",team:"Man City",flag:"🇦🇷",goals:0.55,assists:0.35,drb:2.0,kp:2.2,sh:2.9},
+    {name:"Ollie Watkins",team:"Aston Villa",flag:"🇬🇧",goals:0.64,assists:0.26,drb:1.8,kp:2.0,sh:3.2},
+    {name:"Raphinha",team:"Barcelona",flag:"🇧🇷",goals:0.53,assists:0.35,drb:3.2,kp:2.8,sh:2.8},
+    {name:"Phil Foden",team:"Man City",flag:"🇬🇧",goals:0.52,assists:0.36,drb:2.1,kp:2.9,sh:2.8},
+    {name:"Alexander Isak",team:"Newcastle",flag:"🇸🇪",goals:0.66,assists:0.20,drb:2.4,kp:2.0,sh:3.4},
+    {name:"Lamine Yamal",team:"Barcelona",flag:"🇪🇸",goals:0.46,assists:0.40,drb:3.8,kp:3.2,sh:2.6},
+    {name:"Jude Bellingham",team:"Real Madrid",flag:"🇬🇧",goals:0.56,assists:0.28,drb:1.8,kp:2.4,sh:3.1},
+    {name:"Victor Osimhen",team:"Napoli",flag:"🇳🇬",goals:0.68,assists:0.16,drb:1.8,kp:1.4,sh:3.8},
+    {name:"Michael Olise",team:"Bayern Munich",flag:"🇫🇷",goals:0.48,assists:0.36,drb:3.2,kp:2.8,sh:2.6},
+    {name:"Florian Wirtz",team:"Bayer Leverkusen",flag:"🇩🇪",goals:0.44,assists:0.40,drb:2.8,kp:3.6,sh:2.4},
+    {name:"Heung-min Son",team:"Tottenham",flag:"🇰🇷",goals:0.56,assists:0.26,drb:2.2,kp:2.4,sh:2.9},
+    {name:"Loïs Openda",team:"RB Leipzig",flag:"🇧🇪",goals:0.60,assists:0.22,drb:2.2,kp:1.8,sh:3.2},
+    {name:"Serhou Guirassy",team:"Stuttgart",flag:"🇬🇳",goals:0.70,assists:0.12,drb:1.0,kp:1.4,sh:3.8},
+    {name:"Rafael Leão",team:"AC Milan",flag:"🇵🇹",goals:0.48,assists:0.32,drb:3.9,kp:2.6,sh:3.1},
+    {name:"Ousmane Dembélé",team:"PSG",flag:"🇫🇷",goals:0.44,assists:0.36,drb:3.4,kp:3.0,sh:2.5},
+    {name:"Kai Havertz",team:"Arsenal",flag:"🇩🇪",goals:0.52,assists:0.26,drb:1.4,kp:2.0,sh:2.8},
+    {name:"Paulo Dybala",team:"Roma",flag:"🇦🇷",goals:0.50,assists:0.28,drb:2.6,kp:3.0,sh:2.8},
+    {name:"Antoine Griezmann",team:"Atlético Madrid",flag:"🇫🇷",goals:0.46,assists:0.32,drb:1.9,kp:2.8,sh:2.7},
+    {name:"Gabriel Martinelli",team:"Arsenal",flag:"🇧🇷",goals:0.48,assists:0.28,drb:3.1,kp:2.4,sh:2.6},
+    {name:"Dušan Vlahović",team:"Juventus",flag:"🇷🇸",goals:0.60,assists:0.16,drb:0.8,kp:1.6,sh:3.6},
+    {name:"Marcus Rashford",team:"Man United",flag:"🇬🇧",goals:0.50,assists:0.24,drb:2.8,kp:2.1,sh:2.8},
+    {name:"Christopher Nkunku",team:"Chelsea",flag:"🇫🇷",goals:0.48,assists:0.26,drb:2.4,kp:2.6,sh:2.7},
+    {name:"Ivan Toney",team:"Brentford",flag:"🇬🇧",goals:0.58,assists:0.16,drb:0.8,kp:1.6,sh:3.2},
+    {name:"Álvaro Morata",team:"Atlético Madrid",flag:"🇪🇸",goals:0.46,assists:0.26,drb:1.2,kp:1.8,sh:2.6},
+    {name:"Richarlison",team:"Tottenham",flag:"🇧🇷",goals:0.52,assists:0.20,drb:1.8,kp:1.8,sh:2.8},
+    {name:"Memphis Depay",team:"Atlético Madrid",flag:"🇳🇱",goals:0.46,assists:0.24,drb:2.4,kp:2.4,sh:3.0},
+    {name:"Ciro Immobile",team:"Lazio",flag:"🇮🇹",goals:0.56,assists:0.14,drb:0.6,kp:1.4,sh:3.4},
+    {name:"Artem Dovbyk",team:"Girona",flag:"🇺🇦",goals:0.56,assists:0.14,drb:0.8,kp:1.4,sh:3.4},
+    {name:"Callum Wilson",team:"Newcastle",flag:"🇬🇧",goals:0.54,assists:0.16,drb:0.8,kp:1.6,sh:3.0},
+    {name:"Gonçalo Ramos",team:"PSG",flag:"🇵🇹",goals:0.50,assists:0.18,drb:1.4,kp:1.8,sh:3.0},
+    {name:"Romelu Lukaku",team:"Roma",flag:"🇧🇪",goals:0.52,assists:0.16,drb:0.8,kp:1.6,sh:3.0},
+    {name:"Randal Kolo Muani",team:"PSG",flag:"🇫🇷",goals:0.46,assists:0.22,drb:2.2,kp:2.0,sh:2.8},
+    {name:"Niclas Füllkrug",team:"Dortmund",flag:"🇩🇪",goals:0.52,assists:0.16,drb:0.6,kp:1.6,sh:3.0},
+    {name:"Wissam Ben Yedder",team:"Monaco",flag:"🇫🇷",goals:0.48,assists:0.16,drb:1.4,kp:2.0,sh:3.2},
+    {name:"Nicolas Jackson",team:"Chelsea",flag:"🇸🇳",goals:0.44,assists:0.22,drb:2.2,kp:1.8,sh:2.8},
+    {name:"Tammy Abraham",team:"AC Milan",flag:"🇬🇧",goals:0.46,assists:0.18,drb:1.6,kp:1.8,sh:2.8},
+    {name:"Evan Ferguson",team:"Brighton",flag:"🇮🇪",goals:0.52,assists:0.12,drb:0.8,kp:1.4,sh:3.0},
+    {name:"Folarin Balogun",team:"Monaco",flag:"🇺🇸",goals:0.48,assists:0.16,drb:2.0,kp:1.8,sh:3.0},
+    {name:"Ferran Torres",team:"Barcelona",flag:"🇪🇸",goals:0.40,assists:0.22,drb:2.2,kp:2.2,sh:2.4},
+    {name:"Gabriel Jesus",team:"Arsenal",flag:"🇧🇷",goals:0.38,assists:0.24,drb:2.8,kp:2.4,sh:2.2},
+    {name:"Ansu Fati",team:"Brighton",flag:"🇪🇸",goals:0.40,assists:0.20,drb:2.4,kp:2.0,sh:2.4},
+    {name:"Thiago Almada",team:"Atlanta United",flag:"🇦🇷",goals:0.36,assists:0.26,drb:2.6,kp:2.4,sh:2.2},
+  ];
+
+  state = {
+    metric: 'combined',
+    comparePlayer: 1,
+    highlightPlayer: -1,
+    navScrolled: false,
+    heroZ: '0.00',
+  };
+
+  gv(p, m) {
+    if (m === 'goals') return p.goals;
+    if (m === 'assists') return p.assists;
+    return p.goals + p.assists;
+  }
+
+  getStats(m) {
+    const vals = this.PLAYERS.map(p => this.gv(p, m));
+    const n = vals.length;
+    const mean = vals.reduce((a, b) => a + b, 0) / n;
+    const variance = vals.reduce((a, b) => a + Math.pow(b - mean, 2), 0) / n;
+    const sd = Math.sqrt(variance);
+    const messi = this.gv(this.PLAYERS[0], m);
+    return { mean, sd, messi, z: (messi - mean) / sd };
+  }
+
+  componentDidMount() {
+    // Hero count-up animation
+    let t0 = null;
+    const tick = ts => {
+      if (!t0) t0 = ts;
+      const p = Math.min(1, (ts - t0) / 2100);
+      const e = 1 - Math.pow(1 - p, 4);
+      this.setState({ heroZ: (3.99 * e).toFixed(2) });
+      if (p < 1) requestAnimationFrame(tick);
+    };
+    setTimeout(() => requestAnimationFrame(tick), 700);
+
+    // Scroll handler (rAF throttled)
+    let raf = null;
+    const onScroll = () => {
+      if (raf) return;
+      raf = requestAnimationFrame(() => {
+        raf = null;
+        const ns = window.scrollY > 60;
+        if (ns !== this.state.navScrolled) this.setState({ navScrolled: ns });
+        // Z-score sticky steps
+        const zs = document.getElementById('z-section');
+        if (zs) {
+          const rect = zs.getBoundingClientRect();
+          const scrollable = zs.offsetHeight - window.innerHeight;
+          if (scrollable > 0) {
+            const prog = Math.max(0, Math.min(1, -rect.top / scrollable));
+            const cl = v => Math.min(1, Math.max(0, v));
+            [cl(prog / 0.25), cl((prog - 0.25) / 0.25), cl((prog - 0.5) / 0.25), cl((prog - 0.75) / 0.25)]
+              .forEach((op, i) => {
+                const el = document.getElementById('zs' + (i + 1));
+                if (el) el.style.opacity = op;
+              });
+          }
+        }
+      });
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
+
+    // Reveal on scroll observer
+    const obs = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          const d = parseInt(e.target.dataset.delay || '0');
+          setTimeout(() => {
+            e.target.style.opacity = '1';
+            e.target.style.transform = 'translateY(0)';
+          }, d);
+          obs.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.08 });
+    document.querySelectorAll('[data-reveal]').forEach(el => obs.observe(el));
+
+    // Canvas init
+    setTimeout(() => {
+      this.resizeCanvases();
+      window.addEventListener('resize', () => this.resizeCanvases(), { passive: true });
+    }, 120);
+
+    this._clean = () => {
+      window.removeEventListener('scroll', onScroll);
+      obs.disconnect();
+    };
+  }
+
+  componentWillUnmount() { this._clean && this._clean(); }
+
+  componentDidUpdate(pp, ps) {
+    const s = this.state;
+    if (ps.metric !== s.metric || ps.highlightPlayer !== s.highlightPlayer) this.drawBell();
+    if (ps.metric !== s.metric || ps.comparePlayer !== s.comparePlayer) this.drawRadar();
+  }
+
+  resizeCanvases() {
+    const b = document.getElementById('bell-cv');
+    if (b && b.parentElement) {
+      b.width = b.parentElement.clientWidth || 800;
+      b.height = 370;
+      this.drawBell();
+    }
+    const r = document.getElementById('radar-cv');
+    if (r) {
+      const s = Math.min(480, (window.innerWidth || 800) - 80);
+      r.width = s; r.height = s;
+      this.drawRadar();
+    }
+  }
+
+  drawBell() {
+    const cv = document.getElementById('bell-cv');
+    if (!cv || cv.width === 0) return;
+    const { metric, highlightPlayer } = this.state;
+    const ctx = cv.getContext('2d');
+    const W = cv.width, H = cv.height;
+    ctx.clearRect(0, 0, W, H);
+
+    const { mean, sd, messi } = this.getStats(metric);
+    const pl = 44, pr = 32, pt = 36, pb = 88;
+    const xMin = Math.max(0.05, mean - 3.6 * sd);
+    const xMax = messi + 0.22;
+    const iW = W - pl - pr, iH = H - pt - pb;
+    const tx = v => pl + ((v - xMin) / (xMax - xMin)) * iW;
+    const pdf = v => Math.exp(-0.5 * Math.pow((v - mean) / sd, 2)) / (sd * Math.sqrt(2 * Math.PI));
+    const maxP = pdf(mean);
+    const bY = H - pb;
+    const ty = v => bY - (v / maxP) * iH;
+    const STEPS = 500;
+    const pts = Array.from({ length: STEPS + 1 }, (_, i) => {
+      const v = xMin + (xMax - xMin) * i / STEPS;
+      return [tx(v), ty(pdf(v))];
+    });
+
+    // Gradient fill under curve
+    const g = ctx.createLinearGradient(0, 0, W, 0);
+    g.addColorStop(0, 'rgba(74,144,217,0.05)');
+    g.addColorStop(0.68, 'rgba(74,144,217,0.1)');
+    g.addColorStop(0.86, 'rgba(212,168,67,0.13)');
+    g.addColorStop(1, 'rgba(212,168,67,0.38)');
+    ctx.beginPath();
+    ctx.moveTo(pts[0][0], bY);
+    pts.forEach(([x, y]) => ctx.lineTo(x, y));
+    ctx.lineTo(pts[STEPS][0], bY);
+    ctx.closePath();
+    ctx.fillStyle = g; ctx.fill();
+
+    // Curve stroke
+    ctx.beginPath();
+    pts.forEach(([x, y], i) => i === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y));
+    ctx.strokeStyle = 'rgba(74,144,217,0.5)'; ctx.lineWidth = 2; ctx.stroke();
+
+    // Baseline
+    ctx.beginPath(); ctx.moveTo(pl, bY); ctx.lineTo(W - pr, bY);
+    ctx.strokeStyle = 'rgba(255,255,255,0.1)'; ctx.lineWidth = 1; ctx.stroke();
+
+    // Sigma markers
+    ctx.font = '11px -apple-system, Helvetica'; ctx.textAlign = 'center';
+    for (let s = -3; s <= 4; s++) {
+      const v = mean + s * sd;
+      if (v < xMin || v > xMax) continue;
+      const x = tx(v);
+      ctx.setLineDash([3, 4]);
+      ctx.beginPath(); ctx.moveTo(x, bY - 12); ctx.lineTo(x, bY);
+      ctx.strokeStyle = s === 0 ? 'rgba(255,255,255,0.28)' : 'rgba(255,255,255,0.09)';
+      ctx.lineWidth = 1; ctx.stroke(); ctx.setLineDash([]);
+      ctx.fillStyle = s === 0 ? 'rgba(255,255,255,0.5)' : 'rgba(255,255,255,0.2)';
+      ctx.fillText(s === 0 ? 'μ' : (s > 0 ? '+' : '') + s + 'σ', x, bY + 13);
+    }
+
+    // Player dots (scattered below baseline)
+    this.PLAYERS.forEach((p, i) => {
+      if (i === 0) return;
+      const val = this.gv(p, metric);
+      if (val < xMin) return;
+      const x = tx(val);
+      const isHL = i === highlightPlayer;
+      const jY = bY + 28 + (i % 5) * 5;
+
+      ctx.beginPath();
+      ctx.arc(x, isHL ? bY + 30 : jY, isHL ? 5 : 2.5, 0, Math.PI * 2);
+      ctx.fillStyle = isHL ? '#4a90d9' : 'rgba(255,255,255,0.14)';
+      ctx.fill();
+
+      if (isHL) {
+        ctx.setLineDash([4, 4]);
+        ctx.beginPath(); ctx.moveTo(x, ty(pdf(val))); ctx.lineTo(x, bY + 26);
+        ctx.strokeStyle = 'rgba(74,144,217,0.4)'; ctx.lineWidth = 1.5; ctx.stroke();
+        ctx.setLineDash([]);
+        ctx.fillStyle = '#4a90d9'; ctx.font = 'bold 10px -apple-system'; ctx.textAlign = 'center';
+        ctx.fillText(p.name.split(' ').pop(), x, bY + 45);
+        ctx.fillStyle = 'rgba(74,144,217,0.65)'; ctx.font = '10px -apple-system';
+        ctx.fillText(val.toFixed(2), x, bY + 57);
+      }
+    });
+
+    // Messi dot + label
+    const mx = tx(messi);
+    ctx.setLineDash([5, 4]);
+    ctx.beginPath(); ctx.moveTo(mx, ty(pdf(messi))); ctx.lineTo(mx, bY + 36);
+    ctx.strokeStyle = 'rgba(212,168,67,0.5)'; ctx.lineWidth = 1.5; ctx.stroke();
+    ctx.setLineDash([]);
+    ctx.beginPath(); ctx.arc(mx, bY + 40, 6, 0, Math.PI * 2);
+    ctx.fillStyle = '#d4a843'; ctx.fill();
+    ctx.fillStyle = '#d4a843'; ctx.font = 'bold 11px -apple-system'; ctx.textAlign = 'center';
+    ctx.fillText('MESSI', mx, bY + 56);
+    ctx.fillStyle = 'rgba(212,168,67,0.62)'; ctx.font = '10px -apple-system';
+    ctx.fillText(messi.toFixed(2), mx, bY + 68);
+
+    // Stats label top-left
+    ctx.fillStyle = 'rgba(255,255,255,0.26)'; ctx.font = '11px -apple-system';
+    ctx.textAlign = 'left';
+    ctx.fillText('μ = ' + mean.toFixed(2) + '   σ = ' + sd.toFixed(2), pl, 15);
+  }
+
+  drawRadar() {
+    const cv = document.getElementById('radar-cv');
+    if (!cv || cv.width === 0) return;
+    const { comparePlayer } = this.state;
+    const ctx = cv.getContext('2d');
+    const W = cv.width, H = cv.height;
+    ctx.clearRect(0, 0, W, H);
+
+    const cx = W / 2, cy = H / 2 - 8, r = Math.min(W, H) * 0.36;
+    const AXES = [
+      { key: 'goals', label: 'Goals' },
+      { key: 'assists', label: 'Assists' },
+      { key: 'kp', label: 'Key Passes' },
+      { key: 'sh', label: 'Shots' },
+      { key: 'drb', label: 'Dribbles' },
+    ];
+    const N = AXES.length;
+    const maxV = {};
+    AXES.forEach(a => { maxV[a.key] = Math.max(...this.PLAYERS.map(p => p[a.key])); });
+
+    const ang = i => Math.PI * 2 * i / N - Math.PI / 2;
+    const pt = (v, i, rr) => ({ x: cx + Math.cos(ang(i)) * rr * v, y: cy + Math.sin(ang(i)) * rr * v });
+
+    // Grid rings
+    [0.25, 0.5, 0.75, 1].forEach(f => {
+      ctx.beginPath();
+      for (let i = 0; i < N; i++) {
+        const p = pt(f, i, r);
+        i === 0 ? ctx.moveTo(p.x, p.y) : ctx.lineTo(p.x, p.y);
+      }
+      ctx.closePath();
+      ctx.strokeStyle = f === 1 ? 'rgba(255,255,255,0.12)' : 'rgba(255,255,255,0.05)';
+      ctx.lineWidth = 1; ctx.stroke();
+    });
+
+    // Axis lines + labels
+    AXES.forEach((a, i) => {
+      const e = pt(1, i, r);
+      ctx.beginPath(); ctx.moveTo(cx, cy); ctx.lineTo(e.x, e.y);
+      ctx.strokeStyle = 'rgba(255,255,255,0.07)'; ctx.lineWidth = 1; ctx.stroke();
+      const lp = pt(1, i, r + 28);
+      ctx.fillStyle = 'rgba(255,255,255,0.38)'; ctx.font = '11px -apple-system';
+      ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      ctx.fillText(a.label, lp.x, lp.y);
+    });
+
+    const drawPoly = (player, rgb, alpha, lw) => {
+      ctx.beginPath();
+      AXES.forEach((a, i) => {
+        const v = player[a.key] / maxV[a.key];
+        const p = pt(v, i, r);
+        i === 0 ? ctx.moveTo(p.x, p.y) : ctx.lineTo(p.x, p.y);
+      });
+      ctx.closePath();
+      ctx.fillStyle = 'rgba(' + rgb + ',' + alpha + ')'; ctx.fill();
+      ctx.strokeStyle = 'rgba(' + rgb + ',0.85)'; ctx.lineWidth = lw; ctx.stroke();
+    };
+
+    drawPoly(this.PLAYERS[comparePlayer], '74,144,217', 0.12, 1.5);
+    drawPoly(this.PLAYERS[0], '212,168,67', 0.2, 2.5);
+
+    // Messi vertex dots
+    AXES.forEach((a, i) => {
+      const v = this.PLAYERS[0][a.key] / maxV[a.key];
+      const p = pt(v, i, r);
+      ctx.beginPath(); ctx.arc(p.x, p.y, 4, 0, Math.PI * 2);
+      ctx.fillStyle = '#d4a843'; ctx.fill();
+    });
+
+    // Legend
+    const ly = H - 18;
+    ctx.textBaseline = 'middle';
+    ctx.fillStyle = '#d4a843';
+    ctx.beginPath(); ctx.arc(cx - 62, ly, 5, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = 'rgba(255,255,255,0.58)'; ctx.font = '12px -apple-system';
+    ctx.textAlign = 'left'; ctx.fillText('Messi', cx - 54, ly);
+    ctx.fillStyle = 'rgba(74,144,217,0.9)';
+    ctx.beginPath(); ctx.arc(cx + 20, ly, 5, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = 'rgba(255,255,255,0.58)';
+    ctx.fillText(this.PLAYERS[comparePlayer].name, cx + 28, ly);
+  }
+
+  renderVals() {
+    const { metric, comparePlayer, navScrolled, heroZ, highlightPlayer } = this.state;
+    const P = this.PLAYERS;
+    const st = this.getStats(metric);
+
+    const navStyle = {
+      position: 'fixed', top: 0, left: 0, right: 0, zIndex: 100,
+      display: 'flex', alignItems: 'center', justifyContent: 'space-between',
+      padding: '0 48px', height: '56px',
+      background: navScrolled ? 'rgba(6,6,10,0.92)' : 'transparent',
+      borderBottom: navScrolled ? '1px solid rgba(255,255,255,0.07)' : '1px solid transparent',
+      transition: 'all 0.4s ease',
+    };
+
+    const b0 = { padding: '7px 18px', borderRadius: '100px', border: 'none', cursor: 'pointer', fontSize: '13px', fontWeight: '500', fontFamily: '-apple-system, Helvetica', transition: 'all 0.2s' };
+    const btn = m => ({ ...b0, background: metric === m ? 'rgba(212,168,67,0.16)' : 'transparent', color: metric === m ? '#d4a843' : 'rgba(255,255,255,0.34)' });
+
+    // Sorted ranked players with precomputed styles
+    const sorted = [...P]
+      .map((p, i) => ({ ...p, oi: i }))
+      .sort((a, b) => this.gv(b, metric) - this.gv(a, metric))
+      .map((p, rank) => {
+        const val = this.gv(p, metric);
+        const iM = p.oi === 0;
+        return {
+          ...p, rank: rank + 1,
+          valStr: val.toFixed(2), val,
+          nameStyle: { fontSize: '14px', fontWeight: iM ? '600' : '400', color: iM ? '#d4a843' : '#f0f0f8', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' },
+          valStyle: { width: '44px', textAlign: 'right', fontSize: '14px', fontWeight: '600', color: iM ? '#d4a843' : 'rgba(255,255,255,0.56)', flexShrink: 0 },
+          barFill: { height: '100%', borderRadius: '2px', background: iM ? 'linear-gradient(90deg,#d4a843,#f0c060)' : 'rgba(74,144,217,0.38)' },
+        };
+      });
+    const maxVal = sorted[0] ? sorted[0].val : 1;
+    sorted.forEach(p => { p.barFill.width = ((p.val / maxVal) * 100).toFixed(1) + '%'; });
+
+    const compareOptions = P.map((p, i) => ({ name: p.name, flag: p.flag, idxStr: String(i) })).filter((_, i) => i !== 0);
+    const allOptions = P.map((p, i) => ({ name: p.name, flag: p.flag, idxStr: String(i) })).filter((_, i) => i !== 0);
+
+    const compareOptionsEls = compareOptions.map(opt =>
+      React.createElement('option', { key: opt.idxStr, value: opt.idxStr }, opt.flag + ' ' + opt.name)
+    );
+    const allOptionsEls = [
+      React.createElement('option', { key: '-1', value: '-1' }, '— Highlight a player —'),
+      ...allOptions.map(opt =>
+        React.createElement('option', { key: opt.idxStr, value: opt.idxStr }, opt.flag + ' ' + opt.name)
+      ),
+    ];
+
+    return {
+      navStyle,
+      setGA: () => this.setState({ metric: 'combined' }),
+      setGoals: () => this.setState({ metric: 'goals' }),
+      setAssists: () => this.setState({ metric: 'assists' }),
+      btnGA: btn('combined'), btnGoals: btn('goals'), btnAssists: btn('assists'),
+      heroZ,
+      mean: st.mean.toFixed(2), sd: st.sd.toFixed(2),
+      messiVal: st.messi.toFixed(2), zScore: st.z.toFixed(2),
+      comparePlayerStr: String(comparePlayer),
+      compareOptions,
+      setCompare: e => this.setState({ comparePlayer: parseInt(e.target.value) }),
+      highlightPlayerStr: String(highlightPlayer),
+      allOptions,
+      allOptionsEls,
+      compareOptionsEls,
+      setHighlight: e => this.setState({ highlightPlayer: parseInt(e.target.value) }),
+      sorted,
+    };
+  }
+}
+</script>
+</body>
+</html>

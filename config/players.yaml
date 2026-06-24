@@ -1,0 +1,110 @@
+# 51 elite European goalscorers for the comparison sample (+ Messi from MLS separately)
+# Matched against Big 5 European Leagues Combined FBref data
+metadata:
+  description: Curated elite forwards/attackers mirroring @snoopydev99 tweet methodology
+  european_count: 51
+  messi_separate: true
+
+players:
+  - name: Erling Haaland
+    search: Haaland
+  - name: Kylian Mbappé
+    search: Mbappé
+  - name: Mohamed Salah
+    search: Salah
+  - name: Harry Kane
+    search: Harry Kane
+  - name: Robert Lewandowski
+    search: Lewandowski
+  - name: Lamine Yamal
+    search: Yamal
+  - name: Raphinha
+    search: Raphinha
+  - name: Ousmane Dembélé
+    search: Dembélé
+  - name: Michael Olise
+    search: Olise
+  - name: Luis Díaz
+    search: Luis Díaz
+  - name: Lautaro Martínez
+    search: Lautaro
+  - name: Marcus Thuram
+    search: Thuram
+  - name: Bruno Fernandes
+    search: Bruno Fernandes
+  - name: Vinícius Júnior
+    search: Vinicius
+  - name: Pedri
+    search: Pedri
+  - name: Antoine Griezmann
+    search: Griezmann
+  - name: Mason Greenwood
+    search: Greenwood
+  - name: Patrik Schick
+    search: Schick
+  - name: Ferran Torres
+    search: Ferrán Torres
+  - name: Karim Adeyemi
+    search: Adeyemi
+  - name: Serge Gnabry
+    search: Gnabry
+  - name: Jonathan Burkardt
+    search: Burkardt
+  - name: Donyell Malen
+    search: Malen
+  - name: Nicolas Jackson
+    search: Nicolas Jackson
+  - name: Ollie Watkins
+    search: Watkins
+  - name: Viktor Gyökeres
+    search: Gyökeres
+  - name: Julián Álvarez
+    search: Julián Álvarez
+  - name: Beto
+    search: Beto
+  - name: Cody Gakpo
+    search: Gakpo
+  - name: Phil Foden
+    search: Foden
+  - name: Bukayo Saka
+    search: Saka
+  - name: Cole Palmer
+    search: Palmer
+  - name: Florian Wirtz
+    search: Wirtz
+  - name: Rafael Leão
+    search: Leão
+  - name: Dušan Vlahović
+    search: Vlahović
+  - name: Khvicha Kvaratskhelia
+    search: Kvaratskhelia
+  - name: Christopher Nkunku
+    search: Nkunku
+  - name: Richarlison
+    search: Richarlison
+  - name: Dominic Solanke
+    search: Solanke
+  - name: Georges Mikautadze
+    search: Mikautadze
+  - name: Rayan Cherki
+    search: Cherki
+  - name: Deniz Undav
+    search: Undav
+  - name: Andrej Kramarić
+    search: Kramarić
+  - name: Marcus Rashford
+    search: Rashford
+  - name: Pierre-Emerick Aubameyang
+    search: Aubameyang
+  - name: Evanilson
+    search: Evanilson
+  - name: Endrick
+    search: Endrick
+  - name: Ansu Fati
+    search: Fati
+  - name: Esteban Lepaul
+    search: Lepaul
+  - name: Serhou Guirassy
+    search: Guirassy
+  - name: Can Uzun
+    search: Can Uzun

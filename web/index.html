@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Impossible Standard — Messi G+A/90 Analysis</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- NAV -->
+  <nav class="nav" id="nav">
+    <span class="nav-brand">The Impossible Standard</span>
+    <div class="nav-links">
+      <a href="#dist-sec">Distribution</a>
+      <a href="#prob-sec">Rarity</a>
+      <a href="#radar-sec">Radar</a>
+      <a href="#rank-sec">Rankings</a>
+    </div>
+  </nav>
+
+  <!-- HERO (compact band; data sits in the first viewport) -->
+  <header class="hero">
+    <div class="hero-inner">
+      <div class="hero-copy">
+        <p class="eyebrow" id="hero-eyebrow">Elite forwards · per 90 minutes</p>
+        <h1>The Impossible<br /><span class="accent">Standard.</span></h1>
+        <p class="hero-sub">
+          Messi's goals + assists per 90 doesn't just lead the field — it sits
+          in a tail of the distribution almost no athlete ever reaches.
+        </p>
+      </div>
+
+      <div class="hero-z">
+        <div class="hero-z-value">+<span id="hero-z">3.5</span><sup>σ</sup></div>
+        <div class="hero-z-label">Standard deviations above the mean
+          <button type="button" class="info-icon" data-info="zscore" aria-label="What is a z-score?" aria-expanded="false">i</button>
+        </div>
+        <!-- compact inline z-score formula (replaces the 400vh sticky scroll) -->
+        <div class="z-strip" id="z-strip">
+          <b id="zf-messi">1.76</b>
+          <span class="op">−</span>
+          <span id="zf-mean">0.75</span><span class="sub">(μ)</span>
+          <span class="op">÷</span>
+          <span id="zf-sd">0.29</span><span class="sub">(σ)</span>
+          <span class="op">=</span>
+          <span class="res" id="zf-z">+3.5σ</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- compact headline stat bar -->
+    <div class="stat-bar" id="stat-bar">
+      <div class="stat gold">
+        <span class="stat-num" id="sb-messi">1.76</span>
+        <span class="stat-cap">Messi G+A / 90</span>
+      </div>
+      <div class="divider"></div>
+      <div class="stat">
+        <span class="stat-num" id="sb-mean">0.79</span>
+        <span class="stat-cap">Field average</span>
+      </div>
+      <div class="divider"></div>
+      <div class="stat">
+        <span class="stat-num" id="sb-rank">#1</span>
+        <span class="stat-cap">Overall rank</span>
+      </div>
+      <div class="divider"></div>
+      <div class="stat gold">
+        <span class="stat-num" id="sb-odds">1 in 4,953</span>
+        <span class="stat-cap">Statistical odds
+          <button type="button" class="info-icon" data-info="oneInN" aria-label="What does the '1 in N' figure mean?" aria-expanded="false">i</button>
+        </span>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- DISTRIBUTION (bell curve, immediately after the compact hero) -->
+    <section class="section" id="dist-sec">
+      <div class="section-inner">
+        <p class="eyebrow">The Distribution</p>
+        <h2>Where the world's best forwards cluster.
+          <button type="button" class="info-icon" data-info="normal" aria-label="What is a normal distribution / bell curve?" aria-expanded="false">i</button>
+        </h2>
+        <p class="section-sub">
+          The European reference forwards plotted against a normal curve. One dot
+          lives in another dimension. Switch the metric or highlight any player.
+        </p>
+
+        <div class="controls">
+          <div class="pills" id="dist-pills">
+            <button class="pill active" data-metric="combined">G+A / 90</button>
+            <button class="pill" data-metric="goals">Goals</button>
+            <button class="pill" data-metric="assists">Assists</button>
+          </div>
+          <label class="toggle" for="star-check">
+            <input type="checkbox" id="star-check" checked />
+            <span class="toggle-track"><span class="toggle-thumb"></span></span>
+            <span class="toggle-text">Highlight star names</span>
+          </label>
+          <div class="select-wrap">
+            <select class="styled" id="highlight-select"></select>
+          </div>
+        </div>
+
+        <div class="canvas-panel">
+          <canvas id="bell-cv"></canvas>
+        </div>
+
+        <div class="stat-cards">
+          <div class="card">
+            <div class="card-cap">Mean (μ)
+              <button type="button" class="info-icon" data-info="mean" aria-label="What is the mean (μ)?" aria-expanded="false">i</button>
+            </div>
+            <div class="card-num" id="sc-mean">0.75</div>
+          </div>
+          <div class="card">
+            <div class="card-cap">Std Dev (σ)
+              <button type="button" class="info-icon" data-info="sd" aria-label="What is standard deviation (σ)?" aria-expanded="false">i</button>
+            </div>
+            <div class="card-num" id="sc-sd">0.29</div>
+          </div>
+          <div class="card">
+            <div class="card-cap">Messi</div>
+            <div class="card-num gold" id="sc-messi">1.76</div>
+          </div>
+          <div class="card">
+            <div class="card-cap">Z-score
+              <button type="button" class="info-icon" data-info="zscore" aria-label="What is a z-score?" aria-expanded="false">i</button>
+            </div>
+            <div class="card-num gold" id="sc-z">+3.5σ</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROBABILITY / RARITY -->
+    <section class="section alt" id="prob-sec">
+      <div class="section-inner">
+        <p class="eyebrow">In numbers</p>
+        <h2 id="prob-title">How rare is +3.5σ?</h2>
+        <div class="prob-grid" id="prob-grid"></div>
+
+        <div class="bars-panel">
+          <p class="bars-title" id="bars-title">G+A / 90 — top 5</p>
+          <div id="top5-bars"></div>
+        </div>
+
+        <p class="rarity-statement" id="rarity-statement"></p>
+      </div>
+    </section>
+
+    <!-- RADAR (feature-detects design_data.json) -->
+    <section class="section" id="radar-sec">
+      <div class="section-inner">
+        <p class="eyebrow">Head-to-head</p>
+        <h2>Messi vs. the field.</h2>
+        <p class="section-sub" id="radar-sub">Select any player to compare across metrics.</p>
+        <div id="radar-container"></div>
+      </div>
+    </section>
+
+    <!-- RANKINGS -->
+    <section class="section alt" id="rank-sec">
+      <div class="section-inner">
+        <p class="eyebrow">Full sample</p>
+        <h2 id="rank-title">All forwards, ranked.</h2>
+
+        <div class="controls">
+          <div class="pills" id="rank-pills">
+            <button class="pill active" data-metric="combined">G+A / 90</button>
+            <button class="pill" data-metric="goals">Goals</button>
+            <button class="pill" data-metric="assists">Assists</button>
+          </div>
+        </div>
+
+        <div id="leaderboard"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <p id="footer-data">Data: FBref · 2024/25 season (Big 5 leagues · MLS 2025 for Messi)</p>
+    <p class="faint" id="footer-meta">All metrics per 90 minutes · elite forwards</p>
+    <p class="caveat" id="footer-caveat"></p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
