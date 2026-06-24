@@ -261,7 +261,6 @@ function renderProbability() {
     {
       num: "#1 / " + App.players.length,
       desc: "Messi ranks first across every tracked metric",
-      info: "percentile",
     },
   ];
 
@@ -1014,14 +1013,6 @@ const INFO = {
   sd: {
     title: "Standard deviation (σ)",
     body: "How spread out the players are. A typical player sits close to the average; only rare ones land far from it.",
-  },
-  mean: {
-    title: "Mean (μ)",
-    body: "Just the average of all the players — the middle of the pack.",
-  },
-  percentile: {
-    title: "Rank & percentile",
-    body: "Where someone ranks compared to everyone else. #1 means nobody did better.",
   },
   oneInN: {
     title: "The \u201c1 in N\u201d figure",
