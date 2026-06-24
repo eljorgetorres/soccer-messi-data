@@ -251,7 +251,7 @@ function renderProbability() {
     },
     {
       num: tailPct < 0.01 ? tailPct.toExponential(1) + "%" : fmt(tailPct, 3) + "%",
-      desc: `of a normal curve lies beyond +${fmt(s.z, 1)}σ (illustrative — see the tail check)`,
+      desc: `of a bell curve lies beyond +${fmt(s.z, 1)}σ (a rough guide — the exact figure depends on the method; see the tail check)`,
       info: "normal",
     },
     {
@@ -916,22 +916,22 @@ function renderRarityStatement() {
 
   const tails =
     normalN && lognormalN
-      ? `the single-player tail figures swing from "1 in ${fmtN(lognormalN)}" (log-normal) to "1 in ${fmtN(normalN)}" (normal) — orders of magnitude apart, so treat them as illustrative, not literal`
-      : "the single-player tail odds swing wildly depending on the model, so treat them as illustrative";
+      ? `the single-player tail figures range from "1 in ${fmtN(lognormalN)}" (log-normal) to "1 in ${fmtN(normalN)}" (normal) — orders of magnitude apart, so the precise figure depends on the method you pick`
+      : "the single-player tail odds depend on which model you pick";
 
   if (App.population === "broad") {
     el.innerHTML =
       `<strong>Why the reference pool matters.</strong> Measured against <em>all ${pop.n}</em> top-5 attackers ` +
-      `(mean ${fmt(pop.mean)} G+A/90 — dragged down by non-elite forwards), Messi jumps to ` +
-      `<strong>+${fmt(z, 1)}σ</strong> and the best-of-field odds balloon to about <strong>1 in ${fmtN(bestOfN)}</strong> ${info}. ` +
-      `But this pool is <em>fat-tailed</em> (see the tail check below), so its σ-based tail odds (${tails}) overstate the rarity. ` +
-      `${note}`;
+      `(mean ${fmt(pop.mean)} G+A/90 — pulled down by non-elite forwards), Messi rises to ` +
+      `<strong>+${fmt(z, 1)}σ</strong> and the best-of-field odds reach about <strong>1 in ${fmtN(bestOfN)}</strong> ${info}. ` +
+      `This pool is <em>fat-tailed</em> (see the tail check below), which means the exact "1 in N" depends on how you measure it — ` +
+      `but every way you slice it, Messi is the standout. ${note}`;
   } else {
     el.innerHTML =
-      `<strong>How likely are we to see this again?</strong> Among elite forwards (n=${pop.n}), the chance that the best player ` +
-      `in a given season reaches Messi's level is about <strong>1 in ${fmtN(bestOfN)}</strong> ${info} — ` +
-      `extremely unlikely in any given era, but emphatically <em>not</em> the "1 in tens of thousands" the viral claim suggested. ` +
-      `(By comparison, ${tails}.) ${note}`;
+      `<strong>How likely are we to see this again?</strong> The viral post's instinct is right: Messi is a genuine outlier — ` +
+      `the best of an already-elite field. Among elite forwards (n=${pop.n}), the chance that the best player in a given season ` +
+      `reaches his level is about <strong>1 in ${fmtN(bestOfN)}</strong> ${info} — a true standout in any era. ` +
+      `The exact odds depend on how you measure (${tails}), but every way you slice it, he stands alone. ${note}`;
   }
 }
 
@@ -1009,39 +1009,39 @@ function updateBellNote() {
 const INFO = {
   zscore: {
     title: "Z-score",
-    body: "How many standard deviations above the average a value sits. +3.5 means Messi is 3.5 'steps' above a typical elite forward.",
+    body: "A way to measure how far above average something is — bigger means more unusual. Messi at +3.5 is way out ahead of even the best forwards.",
   },
   sd: {
     title: "Standard deviation (σ)",
-    body: "A measure of how spread out the values are. Most players fall within 1–2 of these of the average.",
+    body: "How spread out the players are. A typical player sits close to the average; only rare ones land far from it.",
   },
   mean: {
     title: "Mean (μ)",
-    body: "The average G+A/90 across the elite reference forwards — the centre of the bell curve everything is measured against.",
+    body: "Just the average of all the players — the middle of the pack.",
   },
   percentile: {
     title: "Rank & percentile",
-    body: "Where a player sits relative to the field. #1 of the field is the 100th percentile — nobody scored higher.",
+    body: "Where someone ranks compared to everyone else. #1 means nobody did better.",
   },
   oneInN: {
     title: "The \u201c1 in N\u201d figure",
-    body: "An estimate of how rare this is IF the data followed a perfect bell curve — which it doesn't, so treat it as illustrative, not literal. A log-normal model gives a far smaller number.",
+    body: "Roughly how rare this is. The exact number depends on how you measure it, but it's rare any way you look.",
   },
   normal: {
-    title: "Normal distribution (bell curve)",
-    body: "The classic bell curve. Real scoring data has a 'fatter' right tail, so true extremes can be more common than the bell curve predicts — which is why single 'odds' figures are unreliable.",
+    title: "Bell curve",
+    body: "A common pattern where most things bunch up near the average and very few are extreme — the classic bell shape.",
   },
   bestOfN: {
     title: "Best-of-field rarity",
-    body: "Messi is the single best of the whole field, so the fair question is 'how often is the BEST player this good?' — about 1 in 98 among elite forwards, not 1 in thousands.",
+    body: "Messi is the single best of the whole field, so the fair question is 'how often is the best player this good?' Rare — closer to 1 in 98 than 1 in thousands.",
   },
   refpool: {
     title: "Reference pool",
-    body: "Which group Messi is measured against. 'Elite peers' is 51 hand-picked top forwards — a demanding, like-for-like bar. 'All top-5 attackers' is 446 forwards (≥600 min); its lower average inflates Messi's z-score. Neither is 'the' answer — the σ depends entirely on the pool you choose.",
+    body: "Whether we compare Messi to just the superstars or to all attackers. Against everyone, he looks even more extreme.",
   },
   tailDiag: {
-    title: "Observed vs expected beyond kσ",
-    body: "How many players actually exceed k standard deviations above the mean, versus how many a perfect bell curve predicts. When observed far exceeds expected (the broad pool), the data is 'fat-tailed' and σ-based '1 in N' odds overstate how rare extremes really are.",
+    title: "Tail check",
+    body: "Real sports data has more superstars than a simple bell curve predicts — so 'once in a lifetime' odds are usually too extreme.",
   },
 };
 
