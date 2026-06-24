@@ -7,13 +7,13 @@ within the first screen, with the rarity cards, radar and full leaderboard below
 
 Vanilla HTML/CSS/JS + `<canvas>` — no build step, no libraries.
 
-## Run
+## Run locally
 
 Browsers block `fetch()` of local files, so serve over HTTP from the **repo root**
-(so the relative `../data/processed/*.json` paths resolve):
+(so the root-absolute `/data/processed/*.json` paths resolve):
 
 ```bash
-cd /Users/jorgetorres/source-code/soccer-goat-data
+# from the repository root
 python3 -m http.server 8000
 ```
 
@@ -24,6 +24,25 @@ Then open: http://localhost:8000/web/
 
 Opening `index.html` directly via `file://` will fail to fetch the data — an
 on-page banner explains how to start the server.
+
+## Deploy on Vercel
+
+The app deploys as a static site straight from the repo root — no build step.
+
+- **Framework preset:** Other
+- **Root directory:** `.` (repo root)
+- **Build command:** none
+- **Output directory:** repo root (default)
+
+Routing/headers live in [`../vercel.json`](../vercel.json):
+
+- A rewrite maps `/` → `/web/index.html`, so the app loads at the domain root.
+- Static assets keep their real paths: `/web/style.css`, `/web/app.js`.
+- Data is served from `/data/processed/*.json` (with a 1-hour cache header).
+
+Because the page can be served from either `/` or `/web/`, the HTML references
+its assets with absolute paths (`/web/style.css`, `/web/app.js`) and `app.js`
+fetches data with absolute paths (`/data/processed/*.json`).
 
 ## Files
 

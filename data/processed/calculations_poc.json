@@ -1,7 +1,7 @@
 {
   "generated_at": "2026-06-24T15:19:09.643170+00:00",
   "source": {
-    "players_json": "/Users/jorgetorres/source-code/soccer-goat-data/data/processed/players.json",
+    "players_json": "data/processed/players.json",
     "players_generated_at": "2026-06-24T15:19:01.420481+00:00",
     "analysis_generated_at": "2026-06-24T15:19:01.420481+00:00"
   },

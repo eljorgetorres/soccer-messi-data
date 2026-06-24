@@ -3,8 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>The Impossible Standard — Messi G+A/90 Analysis</title>
-  <link rel="stylesheet" href="style.css" />
+  <title>The Impossible Standard — A Statistical Study</title>
+  <meta name="description" content="Independent, data-driven analysis of goal + assist outliers in elite football. Unofficial fan study. Data via FBref." />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%E2%9A%BD%3C/text%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="/web/style.css" />
 </head>
 <body>
   <!-- NAV -->
@@ -56,8 +58,8 @@
       </div>
       <div class="divider"></div>
       <div class="stat">
-        <span class="stat-num" id="sb-mean">0.79</span>
-        <span class="stat-cap">Field average</span>
+        <span class="stat-num" id="sb-mean">0.75</span>
+        <span class="stat-cap">Elite peer avg</span>
       </div>
       <div class="divider"></div>
       <div class="stat">
@@ -66,9 +68,9 @@
       </div>
       <div class="divider"></div>
       <div class="stat gold">
-        <span class="stat-num" id="sb-odds">1 in 4,953</span>
-        <span class="stat-cap">Statistical odds
-          <button type="button" class="info-icon" data-info="oneInN" aria-label="What does the '1 in N' figure mean?" aria-expanded="false">i</button>
+        <span class="stat-num" id="sb-odds">1 in 98</span>
+        <span class="stat-cap">Best-of-field odds
+          <button type="button" class="info-icon" data-info="bestOfN" aria-label="What does the best-of-field figure mean?" aria-expanded="false">i</button>
         </span>
       </div>
     </div>
@@ -103,9 +105,17 @@
           </div>
         </div>
 
+        <div class="controls pool-controls">
+          <span class="pool-label">Reference pool
+            <button type="button" class="info-icon" data-info="refpool" aria-label="What is the reference pool?" aria-expanded="false">i</button>
+          </span>
+          <div class="pills" id="pool-pills"></div>
+        </div>
+
         <div class="canvas-panel">
           <canvas id="bell-cv"></canvas>
         </div>
+        <p class="canvas-note" id="bell-note"></p>
 
         <div class="stat-cards">
           <div class="card">
@@ -131,6 +141,8 @@
             <div class="card-num gold" id="sc-z">+3.5σ</div>
           </div>
         </div>
+
+        <div class="tail-diag" id="tail-diag" hidden></div>
       </div>
     </section>
 
@@ -181,11 +193,16 @@
 
   <!-- FOOTER -->
   <footer class="footer">
-    <p id="footer-data">Data: FBref · 2024/25 season (Big 5 leagues · MLS 2025 for Messi)</p>
+    <p id="footer-data">Data via <a href="https://fbref.com" rel="noopener noreferrer" target="_blank">FBref</a> · 2024/25 season (Big 5 leagues · MLS 2025 for Messi)</p>
     <p class="faint" id="footer-meta">All metrics per 90 minutes · elite forwards</p>
     <p class="caveat" id="footer-caveat"></p>
+    <p class="disclaimer" id="footer-disclaimer">
+      Independent statistical analysis. Not affiliated with or endorsed by any club,
+      league, player, or governing body. Data via FBref, used for commentary and
+      educational purposes.
+    </p>
   </footer>
 
-  <script src="app.js"></script>
+  <script src="/web/app.js"></script>
 </body>
 </html>

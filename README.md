@@ -1,5 +1,10 @@
 # Soccer GOAT Data
 
+> **Disclaimer:** Independent statistical analysis. Not affiliated with or endorsed
+> by any club, league, player, or governing body (incl. FIFA, UEFA, MLS, or any
+> data provider). Data via [FBref](https://fbref.com), used for commentary and
+> educational purposes.
+
 Replicates the [@snoopydev99 Messi z-score analysis](https://x.com/snoopydev99/status/2069540350801166458): compare **goals + assists per 90 minutes** for a **51-player elite Big 5 European reference sample** against two cross-league highlighted comparison players — **Lionel Messi** (MLS 2025) and **Cristiano Ronaldo** (Saudi Pro League 2024/25). The two comparison players are excluded from the reference mean/std (field = 51 + 2 = **53**).
 
 Everything lives inside this repo — no `~/soccerdata` dependency.
@@ -14,6 +19,20 @@ python scripts/run_pipeline.py
 ```
 
 Outputs land in `data/processed/` (`players.json`, `analysis.json`, `players.csv`).
+
+## Web app
+
+The static site lives in `web/` (vanilla HTML/CSS/JS, no build step). Serve from
+the repo root and open http://localhost:8000/web/:
+
+```bash
+python3 -m http.server 8000
+```
+
+It deploys to Vercel as a static site from the repo root (framework preset
+**Other**, no build command, output = repo root). Routing lives in `vercel.json`,
+which rewrites `/` to the app and keeps `/data/processed/*.json` reachable. See
+[`web/README.md`](web/README.md) for details.
 
 ## Calculation Layer POC
 

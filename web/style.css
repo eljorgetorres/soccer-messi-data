@@ -554,6 +554,21 @@ select.styled {
   line-height: 1.6;
 }
 
+.footer .disclaimer {
+  max-width: 720px;
+  margin: 18px auto 0;
+  font-size: 11px;
+  color: rgba(255, 255, 255, 0.2);
+  line-height: 1.6;
+}
+
+.footer a {
+  color: rgba(212, 168, 67, 0.55);
+  text-decoration: none;
+}
+
+.footer a:hover { text-decoration: underline; }
+
 /* ---------- ERROR BANNER ---------- */
 .error-banner {
   position: relative;
@@ -727,6 +742,122 @@ select.styled {
 .rarity-statement strong { color: var(--gold); font-weight: 600; }
 .rarity-statement em { color: rgba(255, 255, 255, 0.9); font-style: italic; }
 .rarity-statement .rs-info { white-space: nowrap; }
+
+/* ---------- REFERENCE-POOL TOGGLE ---------- */
+.pool-controls {
+  margin-top: -8px;
+  margin-bottom: 18px;
+}
+
+.pool-label {
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted-2);
+  display: inline-flex;
+  align-items: center;
+}
+
+#pool-pills .pill.active {
+  background: var(--gold-soft);
+  color: var(--gold);
+}
+
+.pill.pill-disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+/* ---------- BELL-CURVE CAPTION ---------- */
+.canvas-note {
+  margin: 10px 4px 0;
+  font-size: 12px;
+  line-height: 1.55;
+  color: var(--muted-2);
+}
+
+/* ---------- TAIL-COUNT DIAGNOSTIC ---------- */
+.tail-diag {
+  margin-top: 16px;
+  background: var(--panel);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  border-radius: 12px;
+  padding: 18px 20px;
+}
+
+.tail-diag[hidden] { display: none; }
+
+.tail-head {
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color: var(--muted);
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.tail-pool {
+  margin-left: auto;
+  text-transform: none;
+  letter-spacing: 0;
+  font-size: 11px;
+  color: rgba(212, 168, 67, 0.7);
+}
+
+.tail-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
+
+.tail-table th {
+  text-align: right;
+  font-size: 11px;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--muted-2);
+  padding: 4px 10px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+}
+
+.tail-table th:first-child { text-align: left; }
+
+.tail-table td {
+  text-align: right;
+  font-size: 14px;
+  color: rgba(255, 255, 255, 0.78);
+  padding: 7px 10px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+}
+
+.tail-table tr:last-child td { border-bottom: none; }
+.tail-table .td-k { text-align: left; color: var(--muted); }
+.tail-table .td-obs { color: var(--text); font-weight: 600; }
+
+.tail-table .td-flag {
+  width: 48px;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: rgba(255, 255, 255, 0.3);
+}
+
+.tail-table .td-hot { color: var(--gold); font-weight: 600; }
+
+.tail-verdict {
+  margin-top: 12px;
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--muted);
+}
+
+.tail-verdict strong { color: var(--gold); font-weight: 600; }
+.tail-verdict em { color: rgba(255, 255, 255, 0.85); font-style: italic; }
+.tail-foot { color: rgba(255, 255, 255, 0.22); font-size: 11px; }
 
 /* ---------- RESPONSIVE ---------- */
 @media (max-width: 760px) {

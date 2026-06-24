@@ -206,7 +206,7 @@ def main() -> int:
     output = {
         "generated_at": datetime.now(timezone.utc).isoformat(),
         "source": {
-            "players_json": str(project_root() / "data" / "processed" / "players.json"),
+            "players_json": "data/processed/players.json",
             "players_generated_at": players_payload["generated_at"],
             "analysis_generated_at": existing_analysis.get("generated_at"),
         },

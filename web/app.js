@@ -4,12 +4,12 @@
 // as the pipeline regenerates the data.
 
 const DATA = {
-  analysis: "../data/processed/analysis.json",
-  calc: "../data/processed/calculations_poc.json",
-  players: "../data/processed/players.json",
+  analysis: "/data/processed/analysis.json",
+  calc: "/data/processed/calculations_poc.json",
+  players: "/data/processed/players.json",
   // Optional: per-90 extended metrics (Key Passes, Shots, Dribbles, ...).
   // Feature-detected at load time — drop the file in and the full radar lights up.
-  design: "../data/processed/design_data.json",
+  design: "/data/processed/design_data.json",
 };
 
 const GOLD = "#d4a843";
@@ -86,6 +86,7 @@ const App = {
   design: null, // extended-metric doc or null
 
   metric: "combined", // combined | goals | assists
+  population: "elite", // elite | broad — which reference pool drives the G+A distribution
   highlightIdx: -1, // index into App.players for single bell-curve highlight (-1 = none)
   starOn: true, // "Highlight star names" preset toggle (auto-on)
   compareIdx: -1, // index into App.players for radar compare
@@ -120,14 +121,19 @@ const App = {
   // (Messi excluded), matching the pipeline's methodology.
   stats(metric = this.metric) {
     // Prefer the canonical pipeline numbers for G+A so the headline matches analysis.json.
+    // This is always the ELITE framing (the headline), regardless of the pool toggle.
     if (metric === "combined" && this.analysis) {
       const a = this.analysis;
+      const m = a.reference_populations?.elite?.comparison_players?.["Lionel Messi"];
       return {
         mean: a.european_mean_ga_per90,
         sd: a.european_std_ga_per90,
         messi: a.messi_ga_per90,
         z: a.messi_z_score,
         oneInN: a.one_in_n_observation,
+        bestOfN: m?.best_of_n?.one_in_n ??
+          a.statistical_rigor?.["Lionel Messi"]?.selection_effect?.one_in_n_best_of_field,
+        lognormalN: m?.lognormal_one_in_n,
       };
     }
     const key = this.metricKey(metric);
@@ -139,7 +145,37 @@ const App = {
     const messi = this.value(this.messi, metric);
     const z = sd ? (messi - mean) / sd : 0;
     const p = tailProbability(z);
-    return { mean, sd, messi, z, oneInN: p > 0 ? Math.round(1 / p) : Infinity };
+    return { mean, sd, messi, z, oneInN: p > 0 ? Math.round(1 / p) : Infinity, bestOfN: undefined };
+  },
+
+  // The currently selected reference population object from analysis.json
+  // (elite = 51 curated forwards; broad = 446 top-5 attackers). Null if absent.
+  refPop() {
+    const rp = this.analysis?.reference_populations;
+    if (!rp) return null;
+    return this.population === "broad" ? rp.broad : rp.elite;
+  },
+
+  // Population-aware stats for the distribution section. Broad-pool summary
+  // stats only exist for G+A, so goals/assists fall back to the elite sample.
+  popStats(metric = this.metric) {
+    if (metric === "combined") {
+      const pop = this.refPop();
+      const m = pop?.comparison_players?.["Lionel Messi"];
+      if (pop && m) {
+        return {
+          mean: pop.mean,
+          sd: pop.std,
+          messi: m.value,
+          z: m.z_score,
+          oneInN: m.normal_one_in_n,
+          bestOfN: m.best_of_n?.one_in_n,
+          lognormalN: m.lognormal_one_in_n,
+          population: this.population,
+        };
+      }
+    }
+    return { ...this.stats(metric), population: "elite" };
   },
 
   // Players sorted by the active metric, with rank + max for bar scaling.
@@ -170,8 +206,10 @@ function renderHero() {
   document.getElementById("sb-messi").textContent = fmt(s.messi);
   document.getElementById("sb-mean").textContent = fmt(s.mean);
   document.getElementById("sb-rank").textContent = "#" + App.analysis.messi_rank;
-  document.getElementById("sb-odds").textContent = s.oneInN && isFinite(s.oneInN)
-    ? "1 in " + Number(s.oneInN).toLocaleString()
+  // Headline odds = the honest "best of the field" figure (how often the single
+  // best player in a season is this good), not the illustrative single-draw tail.
+  document.getElementById("sb-odds").textContent = s.bestOfN && isFinite(s.bestOfN)
+    ? "1 in " + Number(s.bestOfN).toLocaleString()
     : "—";
 
   const refN = App.analysis.reference_sample_size || App.analysis.sample_size;
@@ -183,7 +221,7 @@ function renderHero() {
 // DISTRIBUTION stat cards + z-strip refresh on metric change
 // ============================================================================
 function renderStatCards() {
-  const s = App.stats();
+  const s = App.popStats();
   document.getElementById("sc-mean").textContent = fmt(s.mean);
   document.getElementById("sc-sd").textContent = fmt(s.sd);
   document.getElementById("sc-messi").textContent = fmt(s.messi);
@@ -194,7 +232,7 @@ function renderStatCards() {
 // PROBABILITY / RARITY cards + top-5 bars
 // ============================================================================
 function renderProbability() {
-  const s = App.stats();
+  const s = App.popStats();
   const { list } = App.ranked();
   const messiRow = list.find((r) => r.player.is_messi);
   const second = list.filter((r) => !r.player.is_messi)[0];
@@ -205,13 +243,15 @@ function renderProbability() {
 
   const cards = [
     {
-      num: s.oneInN && isFinite(s.oneInN) ? "1 in " + Number(s.oneInN).toLocaleString() : "—",
-      desc: "modelled odds of a player reaching this z-score under a normal curve",
-      info: "oneInN",
+      num: s.bestOfN && isFinite(s.bestOfN)
+        ? "1 in " + Number(s.bestOfN).toLocaleString()
+        : (s.oneInN && isFinite(s.oneInN) ? "1 in " + Number(s.oneInN).toLocaleString() : "—"),
+      desc: "best-of-field odds — how often the single best player in a season reaches this level",
+      info: "bestOfN",
     },
     {
       num: tailPct < 0.01 ? tailPct.toExponential(1) + "%" : fmt(tailPct, 3) + "%",
-      desc: `of the normal distribution lies beyond +${fmt(s.z, 1)}σ`,
+      desc: `of a normal curve lies beyond +${fmt(s.z, 1)}σ (illustrative — see the tail check)`,
       info: "normal",
     },
     {
@@ -291,7 +331,7 @@ function drawBell() {
   const H = cv.height;
   ctx.clearRect(0, 0, W, H);
 
-  const { mean, sd, messi } = App.stats();
+  const { mean, sd, messi } = App.popStats();
   const key = App.metricKey();
 
   const pl = 44, pr = 32, pt = 36, pb = 88;
@@ -743,22 +783,69 @@ function onResize() {
 // ============================================================================
 function setMetric(metric) {
   App.metric = metric;
-  document.querySelectorAll(".pill").forEach((btn) => {
+  document.querySelectorAll(".pill[data-metric]").forEach((btn) => {
     btn.classList.toggle("active", btn.dataset.metric === metric);
   });
+
+  // Broad-pool summary stats only exist for G+A, so the broad option is disabled
+  // for goals/assists and the pool snaps back to elite.
+  const broadPill = document.querySelector('#pool-pills .pill[data-pop="broad"]');
+  const elitePill = document.querySelector('#pool-pills .pill[data-pop="elite"]');
+  const broadAllowed = metric === "combined";
+  if (broadPill) {
+    broadPill.disabled = !broadAllowed;
+    broadPill.classList.toggle("pill-disabled", !broadAllowed);
+    broadPill.title = broadAllowed ? "" : "Broad-pool stats are only available for G+A";
+  }
+  if (!broadAllowed && App.population === "broad") {
+    App.population = "elite";
+    broadPill?.classList.remove("active");
+    elitePill?.classList.add("active");
+  }
+
   renderStatCards();
   renderProbability();
   renderLeaderboard();
+  renderTailDiag();
+  updateBellNote();
+  drawBell();
+}
+
+function setPopulation(pop) {
+  if (App.metric !== "combined") return; // broad pool only valid for G+A
+  App.population = pop;
+  document.querySelectorAll("#pool-pills .pill").forEach((b) => {
+    b.classList.toggle("active", b.dataset.pop === pop);
+  });
+  renderStatCards();
+  renderProbability();
+  renderTailDiag();
+  updateBellNote();
   drawBell();
 }
 
 function wireControls() {
+  // Metric pills only (pool pills are wired separately, below).
   document.querySelectorAll(".pills").forEach((group) => {
     group.addEventListener("click", (e) => {
       const btn = e.target.closest(".pill");
-      if (btn) setMetric(btn.dataset.metric);
+      if (btn && btn.dataset.metric) setMetric(btn.dataset.metric);
     });
   });
+
+  // Reference-pool toggle (Elite ⇄ Broad). Built from analysis.json so the
+  // player counts can never drift from the data.
+  const poolWrap = document.getElementById("pool-pills");
+  const rp = App.analysis?.reference_populations;
+  if (poolWrap && rp?.elite && rp?.broad) {
+    poolWrap.innerHTML =
+      `<button class="pill active" data-pop="elite">Elite peers · ${rp.elite.n}</button>` +
+      `<button class="pill" data-pop="broad">All top-5 attackers · ${rp.broad.n}</button>`;
+    poolWrap.addEventListener("click", (e) => {
+      const btn = e.target.closest(".pill");
+      if (btn && btn.dataset.pop && !btn.disabled) setPopulation(btn.dataset.pop);
+    });
+  }
 
   // Highlight select for the bell curve. Comparison players that aren't Messi
   // (i.e. Ronaldo) are included so they can be selected and plotted at their
@@ -810,29 +897,110 @@ function renderRarityStatement() {
   if (!el) return;
 
   // Pull the honest "best of the field" odds and the illustrative single-draw
-  // tails straight from the elite reference population in analysis.json.
-  const elite = App.analysis?.reference_populations?.elite?.comparison_players?.["Lionel Messi"];
-  const bestOfN = elite?.best_of_n?.one_in_n ?? App.analysis?.statistical_rigor?.["Lionel Messi"]?.selection_effect?.one_in_n_best_of_field;
-  const normalN = elite?.normal_one_in_n ?? App.analysis?.one_in_n_observation;
-  const lognormalN = elite?.lognormal_one_in_n;
+  // tails straight from the SELECTED reference population in analysis.json.
+  const pop = App.refPop();
+  const cp = pop?.comparison_players?.["Lionel Messi"];
+  const note = App.analysis?.reference_populations?.note || "";
 
-  const fmtN = (n) => Number(n).toLocaleString();
-  if (!bestOfN) {
-    el.textContent = "";
+  if (App.metric !== "combined" || !pop || !cp) {
+    el.innerHTML = "";
     return;
   }
 
+  const bestOfN = cp.best_of_n?.one_in_n;
+  const normalN = cp.normal_one_in_n;
+  const lognormalN = cp.lognormal_one_in_n;
+  const z = cp.z_score;
+  const fmtN = (n) => Number(n).toLocaleString();
+  const info = `<span class="rs-info">${infoIconHTML("bestOfN")}</span>`;
+
   const tails =
     normalN && lognormalN
-      ? `the single-player "${fmtN(lognormalN)}–${fmtN(normalN)} to 1" tail figures swing by orders of magnitude depending on the model, so treat them as illustrative, not literal`
+      ? `the single-player tail figures swing from "1 in ${fmtN(lognormalN)}" (log-normal) to "1 in ${fmtN(normalN)}" (normal) — orders of magnitude apart, so treat them as illustrative, not literal`
       : "the single-player tail odds swing wildly depending on the model, so treat them as illustrative";
 
-  el.innerHTML =
-    `<strong>How likely are we to see this again?</strong> Among elite forwards, the chance that the best player ` +
-    `in a given season reaches Messi's level is about <strong>1 in ${fmtN(bestOfN)}</strong> ` +
-    `<span class="rs-info">${infoIconHTML("bestOfN")}</span> — ` +
-    `extremely unlikely in any given era, but emphatically <em>not</em> the "1 in tens of thousands" the viral claim suggested. ` +
-    `(By comparison, ${tails}.)`;
+  if (App.population === "broad") {
+    el.innerHTML =
+      `<strong>Why the reference pool matters.</strong> Measured against <em>all ${pop.n}</em> top-5 attackers ` +
+      `(mean ${fmt(pop.mean)} G+A/90 — dragged down by non-elite forwards), Messi jumps to ` +
+      `<strong>+${fmt(z, 1)}σ</strong> and the best-of-field odds balloon to about <strong>1 in ${fmtN(bestOfN)}</strong> ${info}. ` +
+      `But this pool is <em>fat-tailed</em> (see the tail check below), so its σ-based tail odds (${tails}) overstate the rarity. ` +
+      `${note}`;
+  } else {
+    el.innerHTML =
+      `<strong>How likely are we to see this again?</strong> Among elite forwards (n=${pop.n}), the chance that the best player ` +
+      `in a given season reaches Messi's level is about <strong>1 in ${fmtN(bestOfN)}</strong> ${info} — ` +
+      `extremely unlikely in any given era, but emphatically <em>not</em> the "1 in tens of thousands" the viral claim suggested. ` +
+      `(By comparison, ${tails}.) ${note}`;
+  }
+}
+
+// ============================================================================
+// TAIL-COUNT DIAGNOSTIC — observed vs expected players beyond kσ for the pool
+// ============================================================================
+function renderTailDiag() {
+  const el = document.getElementById("tail-diag");
+  if (!el) return;
+  const pop = App.refPop();
+  const diag = pop?.statistical_rigor?.tail_count_diagnostic;
+
+  // Only meaningful for the G+A pools (broad-pool summary stats are G+A only).
+  if (App.metric !== "combined" || !diag || !Array.isArray(diag.bins)) {
+    el.hidden = true;
+    el.innerHTML = "";
+    return;
+  }
+  el.hidden = false;
+
+  const fmtExp = (v) => (v < 0.01 ? Number(v).toExponential(1) : fmt(v, 2));
+  const rows = diag.bins
+    .filter((b) => b.k >= 2 && b.k <= 4)
+    .map((b) => {
+      const hot = b.observed_count > b.expected_count_under_normal + 0.5;
+      return `<tr>
+        <td class="td-k">≥ ${b.k}σ</td>
+        <td class="td-obs">${b.observed_count}</td>
+        <td class="td-exp">${fmtExp(b.expected_count_under_normal)}</td>
+        <td class="td-flag ${hot ? "td-hot" : ""}">${hot ? "fat" : "ok"}</td>
+      </tr>`;
+    })
+    .join("");
+
+  const verdict = diag.fat_tailed
+    ? `<strong>Fat-tailed.</strong> More players reach the extreme tail than a bell curve predicts, so σ-based “1 in N” odds <em>overstate</em> the rarity for this pool.`
+    : `<strong>Bell-curve-consistent.</strong> Tail counts roughly match a normal (max observed ${fmt(diag.max_observed_z, 1)}σ); the story here is elite-sample distance, not fat tails.`;
+
+  el.innerHTML = `
+    <div class="tail-head">Observed vs expected beyond kσ
+      ${infoIconHTML("tailDiag")}
+      <span class="tail-pool">${pop.label} · n=${pop.n}</span>
+    </div>
+    <table class="tail-table">
+      <thead><tr><th>threshold</th><th>observed</th><th>expected*</th><th></th></tr></thead>
+      <tbody>${rows}</tbody>
+    </table>
+    <p class="tail-verdict">${verdict} <span class="tail-foot">*expected counts under a normal curve.</span></p>`;
+}
+
+// ============================================================================
+// BELL-CURVE caption — clarifies what the scatter vs the curve represent
+// ============================================================================
+function updateBellNote() {
+  const el = document.getElementById("bell-note");
+  if (!el) return;
+  const pop = App.refPop();
+  if (App.metric === "combined" && App.population === "broad" && pop) {
+    el.innerHTML =
+      `Curve drawn from the broad-pool summary (n=${pop.n}, μ=${fmt(pop.mean)}, σ=${fmt(pop.std)}). ` +
+      `Dots show the ${App.european.length}-player elite sample only — the full ${pop.n}-point scatter isn't published per-player, ` +
+      `so individual broad-pool dots can't be drawn client-side.`;
+  } else if (App.metric === "combined" && pop) {
+    el.innerHTML =
+      `Dots: ${App.european.length} elite reference forwards (μ=${fmt(pop.mean)}, σ=${fmt(pop.std)}). ` +
+      `Messi and Ronaldo are plotted at their real values but excluded from μ/σ.`;
+  } else {
+    el.innerHTML = "";
+  }
 }
 
 // ============================================================================
@@ -866,6 +1034,14 @@ const INFO = {
   bestOfN: {
     title: "Best-of-field rarity",
     body: "Messi is the single best of the whole field, so the fair question is 'how often is the BEST player this good?' — about 1 in 98 among elite forwards, not 1 in thousands.",
+  },
+  refpool: {
+    title: "Reference pool",
+    body: "Which group Messi is measured against. 'Elite peers' is 51 hand-picked top forwards — a demanding, like-for-like bar. 'All top-5 attackers' is 446 forwards (≥600 min); its lower average inflates Messi's z-score. Neither is 'the' answer — the σ depends entirely on the pool you choose.",
+  },
+  tailDiag: {
+    title: "Observed vs expected beyond kσ",
+    body: "How many players actually exceed k standard deviations above the mean, versus how many a perfect bell curve predicts. When observed far exceeds expected (the broad pool), the data is 'fat-tailed' and σ-based '1 in N' odds overstate how rare extremes really are.",
   },
 };
 
@@ -959,8 +1135,8 @@ function showError(message) {
   div.className = "error-banner";
   div.innerHTML =
     `<strong>Could not load the data.</strong> ${message}<br/>` +
-    `Serve from the repo root so the <code>../data/processed/*.json</code> paths resolve:<br/>` +
-    `<code>cd /Users/jorgetorres/source-code/soccer-goat-data && python3 -m http.server 8000</code>` +
+    `Serve from the repo root so the <code>/data/processed/*.json</code> paths resolve:<br/>` +
+    `<code>python3 -m http.server 8000</code> (run from the repo root)` +
     ` then open <code>http://localhost:8000/web/</code> (opening the file directly via file:// will not work).`;
   document.body.prepend(div);
 }
@@ -992,10 +1168,12 @@ async function main() {
     renderStatCards();
     renderProbability();
     renderLeaderboard();
+    renderTailDiag();
     setupRadar();
     wireControls();
     setupInfo();
     renderFooter();
+    updateBellNote();
 
     resizeCanvases();
     window.addEventListener("resize", onResize, { passive: true });
